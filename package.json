@@ -1,9 +1,9 @@
 {
-  "name": "vaporia",
+  "name": "vapepuffs",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 7000",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

@@ -23,8 +23,13 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const { itemCount, wishlist, account, hydrated } = useStore();
-  const [megaOpen, setMegaOpen] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  // Pairing each panel's flag with the path it was opened on closes them on
+  // navigation without needing a setState-in-effect.
+  const [panels, setPanels] = useState({ mega: false, mobile: false, path: pathname });
+  const megaOpen = panels.mega && panels.path === pathname;
+  const mobileOpen = panels.mobile && panels.path === pathname;
+  const setMegaOpen = (next: boolean) => setPanels({ mega: next, mobile: false, path: pathname });
+  const setMobileOpen = (next: boolean) => setPanels({ mega: false, mobile: next, path: pathname });
   const [query, setQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
 
@@ -34,11 +39,6 @@ export function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    setMegaOpen(false);
-    setMobileOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -72,7 +72,7 @@ export function Header() {
             <button
               type="button"
               onMouseEnter={() => setMegaOpen(true)}
-              onClick={() => setMegaOpen((v) => !v)}
+              onClick={() => setMegaOpen(!megaOpen)}
               aria-expanded={megaOpen}
               className={cx(
                 "flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",

@@ -57,7 +57,7 @@ const Field = ({
 );
 
 export function CheckoutFlow() {
-  const { cart, subtotal, shipping, total, hydrated, placeOrder, account } = useStore();
+  const { cart, subtotal, shipping, hydrated, placeOrder, account } = useStore();
   const [step, setStep] = useState(0);
   const [placed, setPlaced] = useState<Order | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});

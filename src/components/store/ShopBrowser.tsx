@@ -9,6 +9,40 @@ import { cx, money } from "@/lib/format";
 
 type Sort = "featured" | "newest" | "price-asc" | "price-desc" | "rating";
 
+function FilterBlock({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="border-b border-line py-6 first:pt-0 last:border-0">
+      <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-dim">{title}</h3>
+      {children}
+    </div>
+  );
+}
+
+function CheckRow({
+  label,
+  checked,
+  onChange,
+  count,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: () => void;
+  count?: number;
+}) {
+  return (
+    <label className="flex cursor-pointer items-center gap-3 py-1.5 text-sm text-muted transition-colors hover:text-cloud">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={onChange}
+        className="h-4 w-4 shrink-0 appearance-none rounded border border-line bg-surface-2 checked:border-violet checked:bg-violet"
+      />
+      <span className="flex-1">{label}</span>
+      {count !== undefined ? <span className="text-xs text-dim">{count}</span> : null}
+    </label>
+  );
+}
+
 const sortLabels: Record<Sort, string> = {
   featured: "Featured",
   newest: "Newest first",
@@ -113,36 +147,6 @@ export function ShopBrowser({
     setInStockOnly(false);
     setOnSaleOnly(false);
   };
-
-  const FilterBlock = ({ title, children }: { title: string; children: React.ReactNode }) => (
-    <div className="border-b border-line py-6 first:pt-0 last:border-0">
-      <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-dim">{title}</h3>
-      {children}
-    </div>
-  );
-
-  const CheckRow = ({
-    label,
-    checked,
-    onChange,
-    count,
-  }: {
-    label: string;
-    checked: boolean;
-    onChange: () => void;
-    count?: number;
-  }) => (
-    <label className="flex cursor-pointer items-center gap-3 py-1.5 text-sm text-muted transition-colors hover:text-cloud">
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={onChange}
-        className="h-4 w-4 shrink-0 appearance-none rounded border border-line bg-surface-2 checked:border-violet checked:bg-violet"
-      />
-      <span className="flex-1">{label}</span>
-      {count !== undefined ? <span className="text-xs text-dim">{count}</span> : null}
-    </label>
-  );
 
   const filters = (
     <div className="text-sm">

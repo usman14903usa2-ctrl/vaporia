@@ -32,7 +32,6 @@ const FLAVOURS_FRUIT = ["Blue Raspberry Ice", "Mango Passion", "Watermelon Chill
 const FLAVOURS_DESSERT = ["Vanilla Custard", "Biscoff Latte", "Strawberry Cheesecake", "Salted Caramel"];
 const FLAVOURS_MENTHOL = ["Arctic Mint", "Spearmint Frost", "Menthol Classic", "Cool Lime"];
 const SALT_STRENGTHS = ["10mg", "20mg"];
-const FREEBASE_STRENGTHS = ["0mg", "3mg", "6mg", "12mg"];
 const HW_COLORS = ["Matte Black", "Gunmetal", "Arctic White", "Prism"];
 
 export const products: Product[] = [

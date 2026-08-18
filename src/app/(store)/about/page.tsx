@@ -4,7 +4,25 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Avatar, Button, Eyebrow, Section, SectionHeading, Stat } from "@/components/ui/Primitives";
 import { ProductArt } from "@/components/ui/ProductArt";
 import { site } from "@/lib/site";
-import { cultureValues } from "@/lib/careers";
+
+const cultureValues = [
+  {
+    title: "Say the actual number",
+    body: "If a disposable does 6,200 puffs, we do not print 8,000 on the box. This applies internally too — no rounded-up roadmaps, no optimistic dates.",
+  },
+  {
+    title: "The customer is often mid-quit",
+    body: "A large share of the people we serve are trying to stop smoking. That raises the stakes on getting the advice right and rules out a few easy revenue tricks.",
+  },
+  {
+    title: "Small team, real ownership",
+    body: "Thirty-eight people. Nobody's job is to shepherd someone else's work through a process. If you own it, you decide it.",
+  },
+  {
+    title: "Disagree in the room",
+    body: "We would rather have the argument before we ship than the post-mortem after. Bring the objection while it can still change something.",
+  },
+];
 
 export const metadata: Metadata = {
   title: "About us",

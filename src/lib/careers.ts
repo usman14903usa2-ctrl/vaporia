@@ -23,9 +23,9 @@ export const jobs: Job[] = [
     location: "Manchester",
     workplace: "Hybrid — Manchester",
     type: "Full-time",
-    salary: "£38,000",
+    salary: "£35,000 – £45,000",
     postedAt: "2026-08-01",
-    closesAt: "2026-09-30",
+    closesAt: "2026-08-30",
     summary:
       "Own the technology side of VapePuffs end to end — the storefront, the systems behind it, and the day-to-day IT the rest of the business runs on.",
     about:

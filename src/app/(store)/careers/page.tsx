@@ -8,7 +8,7 @@ import { shortDate } from "@/lib/format";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "We have one role open at VapePuffs: a Full Stack IT Consultant in Manchester at £38,000.",
+    "We have one role open at VapePuffs: a Full Stack IT Consultant in Manchester at £35,000 – £45,000.",
 };
 
 export default function CareersPage() {

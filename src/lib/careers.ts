@@ -29,7 +29,7 @@ export const jobs: Job[] = [
     summary:
       "Own the technology side of VapePuffs end to end — the storefront, the systems behind it, and the day-to-day IT the rest of the business runs on.",
     about:
-      "We are a small independent vape retailer in Manchester, and this is the role that keeps the technical side of the business working. It is genuinely full stack in the broadest sense: some weeks you will be building features on the storefront, other weeks you will be integrating a courier API, fixing the stock sync, or sorting out the till system in the shop. You would be the person the whole business comes to, which means variety, real ownership, and no layers of process between deciding something and shipping it.",
+      "This is the role that keeps the technical side of the business working. It is genuinely full stack in the broadest sense: some weeks you will be building features on the storefront, other weeks you will be integrating a courier API, fixing the stock sync, or sorting out the till system in the shop. You would be the person the whole business comes to, which means variety, real ownership, and no layers of process between deciding something and shipping it.",
     responsibilities: [
       "Build and maintain the Next.js storefront — product pages, checkout and the age-verification flow",
       "Look after the integrations that keep orders moving: payments, couriers, stock and the accounting sync",

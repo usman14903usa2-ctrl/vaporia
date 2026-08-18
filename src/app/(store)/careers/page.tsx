@@ -17,7 +17,7 @@ export default function CareersPage() {
       <PageHeader
         eyebrow="Careers"
         title="One role open."
-        lead="We are a small independent retailer in Manchester and we hire rarely. Right now there is exactly one position available."
+        lead="Here is the position we are currently recruiting for."
         trail={[{ label: "Home", href: "/" }, { label: "Careers" }]}
         hue={152}
       />

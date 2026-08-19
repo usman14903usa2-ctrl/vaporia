@@ -8,7 +8,7 @@ import { shortDate } from "@/lib/format";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "We have one role open at VapePuffs: a Full Stack IT Consultant in Manchester at £35,000 – £45,000.",
+    "We have one role open at VapePuffs: a Full Stack IT Consultant in Manchester, full-time and permanent, at £39,000.00 gross per annum.",
 };
 
 export default function CareersPage() {
@@ -33,7 +33,7 @@ export default function CareersPage() {
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="max-w-2xl">
                     <span className="rounded-full border border-line px-2.5 py-1 text-xs text-dim">
-                      {job.department}
+                      {job.employmentType}
                     </span>
                     <h2 className="mt-3 font-display text-2xl font-semibold text-cloud">{job.title}</h2>
                     <p className="mt-3 text-base leading-relaxed text-muted">{job.summary}</p>
@@ -47,9 +47,10 @@ export default function CareersPage() {
                 </div>
                 <dl className="mt-7 flex flex-wrap gap-x-10 gap-y-3 border-t border-line pt-6 text-sm">
                   {[
-                    ["Location", job.workplace],
-                    ["Type", job.type],
-                    ["Salary", job.salary],
+                    ["Location", job.location],
+                    ["Hours per week", job.hoursPerWeek],
+                    ["Per hour rate", job.hourlyRate],
+                    ["Gross annual pay", job.annualPay],
                     ["Closes", shortDate(job.closesAt)],
                   ].map(([k, v]) => (
                     <div key={k}>

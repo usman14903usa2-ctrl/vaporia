@@ -18,7 +18,20 @@ export async function generateMetadata({
   const { slug } = await params;
   const job = getJob(slug);
   if (!job) return { title: "Role not found" };
-  return { title: `${job.title} — ${job.workplace}`, description: job.summary };
+  return { title: `${job.title} — ${job.location}`, description: job.summary };
+}
+
+function DutyList({ items, dot }: { items: string[]; dot: string }) {
+  return (
+    <ul className="mt-5 space-y-3">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted">
+          <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default async function JobPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,8 +50,18 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
     hiringOrganization: { "@type": "Organization", name: "VapePuffs" },
     jobLocation: {
       "@type": "Place",
-      address: { "@type": "PostalAddress", addressLocality: "Manchester", addressCountry: "GB" },
+      address: { "@type": "PostalAddress", addressLocality: job.location, addressCountry: "GB" },
     },
+    baseSalary: {
+      "@type": "MonetaryAmount",
+      currency: "GBP",
+      value: {
+        "@type": "QuantitativeValue",
+        value: 20,
+        unitText: "HOUR",
+      },
+    },
+    workHours: `${job.hoursPerWeek} hours per week`,
   };
 
   return (
@@ -46,7 +69,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <PageHeader
-        eyebrow={job.department}
+        eyebrow="Careers"
         title={job.title}
         lead={job.summary}
         hue={152}
@@ -58,10 +81,11 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
       >
         <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
           {[
-            ["Location", job.workplace],
-            ["Based", job.location],
-            ["Type", job.type],
-            ["Salary", job.salary],
+            ["Location", job.location],
+            ["Employment type", job.employmentType],
+            ["Per hour rate", job.hourlyRate],
+            ["Hours per week", job.hoursPerWeek],
+            ["Gross annual pay", job.annualPay],
             ["Closes", formatDate(job.closesAt)],
           ].map(([k, v]) => (
             <div key={k}>
@@ -78,52 +102,58 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
       <div className="container-x max-w-3xl py-14">
         <section>
           <h2 className="font-display text-xl font-semibold tracking-tight text-cloud">
-            About the role
+            Role purpose
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted">{job.about}</p>
+          {job.purpose.map((p) => (
+            <p key={p.slice(0, 40)} className="mt-4 text-base leading-relaxed text-muted">
+              {p}
+            </p>
+          ))}
         </section>
 
         <section className="mt-12">
           <h2 className="font-display text-xl font-semibold tracking-tight text-cloud">
-            What you would do
+            Key duties and responsibilities
           </h2>
-          <ul className="mt-5 space-y-3">
-            {job.responsibilities.map((r) => (
-              <li key={r} className="flex gap-3 text-sm leading-relaxed text-muted">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-mint" aria-hidden="true" />
-                {r}
-              </li>
-            ))}
-          </ul>
+          <DutyList items={job.duties} dot="bg-mint" />
         </section>
 
-        <section className="mt-12">
-          <h2 className="font-display text-xl font-semibold tracking-tight text-cloud">
-            What we are looking for
+        <section className="mt-14 border-t border-line pt-12">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-cloud">
+            Person specification
           </h2>
-          <ul className="mt-5 space-y-3">
-            {job.requirements.map((r) => (
-              <li key={r} className="flex gap-3 text-sm leading-relaxed text-muted">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet" aria-hidden="true" />
-                {r}
-              </li>
-            ))}
-          </ul>
-        </section>
 
-        <section className="mt-12">
-          <h2 className="font-display text-xl font-semibold tracking-tight text-cloud">
-            Nice to have, genuinely optional
-          </h2>
-          <p className="mt-3 text-sm text-muted">Do not filter yourself out over these.</p>
-          <ul className="mt-5 space-y-3">
-            {job.niceToHave.map((r) => (
-              <li key={r} className="flex gap-3 text-sm leading-relaxed text-muted">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-dim" aria-hidden="true" />
-                {r}
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8">
+            <h3 className="font-display text-lg font-semibold text-cloud">Qualifications</h3>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-violet-soft">
+              Essential
+            </p>
+            <DutyList items={job.qualifications} dot="bg-violet" />
+          </div>
+
+          <div className="mt-10">
+            <h3 className="font-display text-lg font-semibold text-cloud">
+              Technical knowledge and experience
+            </h3>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.16em] text-violet-soft">
+              Essential
+            </p>
+            <DutyList items={job.technicalEssential} dot="bg-violet" />
+            <p className="mt-8 text-xs font-semibold uppercase tracking-[0.16em] text-cyan">
+              Desirable
+            </p>
+            <DutyList items={job.technicalDesirable} dot="bg-cyan" />
+          </div>
+
+          <div className="mt-10">
+            <h3 className="font-display text-lg font-semibold text-cloud">Skills and competencies</h3>
+            <DutyList items={job.skills} dot="bg-mint" />
+          </div>
+
+          <div className="mt-10">
+            <h3 className="font-display text-lg font-semibold text-cloud">Personal attributes</h3>
+            <DutyList items={job.attributes} dot="bg-dim" />
+          </div>
         </section>
       </div>
 

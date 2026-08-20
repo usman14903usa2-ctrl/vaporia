@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { SignupForm } from "@/components/store/AuthForms";
-import { AuthAside } from "@/components/store/AuthAside";
 
 export const metadata: Metadata = {
   title: "Create an account",
@@ -10,11 +9,10 @@ export const metadata: Metadata = {
 
 export default function SignupPage() {
   return (
-    <div className="container-x grid gap-12 py-16 lg:grid-cols-2 lg:gap-20 lg:py-24">
+    <div className="container-x py-16 lg:py-24">
       <div className="mx-auto w-full max-w-md">
         <SignupForm />
       </div>
-      <AuthAside />
     </div>
   );
 }

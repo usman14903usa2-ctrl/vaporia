@@ -25,12 +25,12 @@ const stores = [
     ],
     features: [
       "Full range of devices with working demo units",
-      "Flavour bar — try before you buy on 60 liquids",
+      "Flavour bar — try before you buy",
       "Free coil fitting and device diagnostics",
       "Battery recycling point",
       "Challenge 25 in operation",
     ],
-    note: "Around 340 conversations a week and about a third of them are first-time switchers. Nobody will rush you.",
+    note: "A good part of what happens here is helping people who are switching from cigarettes work out where to start. Nobody will rush you.",
   },
   {
     name: "Harris Street",
@@ -60,7 +60,7 @@ export default function StoresPage() {
       <PageHeader
         eyebrow="Visit us"
         title="Two Manchester sites"
-        lead="A proper shop in the Northern Quarter with a flavour bar and working demo units, and the fulfilment unit up in Cheetham Hill for click and collect."
+        lead="A shop in the Northern Quarter with a flavour bar and working demo units, and the fulfilment unit in Cheetham Hill for click and collect."
         trail={[{ label: "Home", href: "/" }, { label: "Visit us" }]}
         hue={340}
       />
@@ -129,7 +129,7 @@ export default function StoresPage() {
           {[
             {
               t: "The flavour bar",
-              d: "Sixty liquids on tap with disposable tips. Working out which of three fruits you actually like takes four minutes in person and three weeks by post.",
+              d: "Liquids on tap with disposable tips. Working out which of three fruits you actually like takes minutes in person and weeks by post.",
             },
             {
               t: "Working demo units",
@@ -137,7 +137,7 @@ export default function StoresPage() {
             },
             {
               t: "Free diagnostics",
-              d: "Bring a device that is leaking, spitting or tasting burnt. Nine times out of ten we fix it at the counter in five minutes at no charge.",
+              d: "Bring a device that is leaking, spitting or tasting burnt. Most of the time it is a quick fix at the counter, at no charge.",
             },
             {
               t: "Battery recycling",
@@ -153,7 +153,7 @@ export default function StoresPage() {
       </Section>
 
       <Section>
-        <div className="grid gap-8 rounded-4xl border border-line bg-[linear-gradient(140deg,rgba(139,92,246,0.12),transparent_60%)] p-8 sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+        <div className="grid gap-8 rounded-4xl border border-line bg-violet/[0.06] p-8 sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <div>
             <h2 className="font-display text-2xl font-semibold tracking-tight text-cloud sm:text-3xl">
               Cannot get to us?

@@ -12,8 +12,8 @@ export const metadata: Metadata = {
     "Every device, disposable, e-liquid, coil and accessory VapePuffs stocks — filterable by category, brand, price and rating.",
 };
 
-type Sort = "featured" | "newest" | "price-asc" | "price-desc" | "rating";
-const validSorts: Sort[] = ["featured", "newest", "price-asc", "price-desc", "rating"];
+type Sort = "featured" | "newest" | "price-asc" | "price-desc";
+const validSorts: Sort[] = ["featured", "newest", "price-asc", "price-desc"];
 
 export default async function ShopPage({
   searchParams,

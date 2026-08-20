@@ -30,7 +30,7 @@ export function WishlistView() {
         </p>
         <Link
           href="/shop"
-          className="mt-7 inline-block rounded-full bg-gradient-to-r from-violet to-cyan px-6 py-3 text-sm font-semibold text-ink"
+          className="mt-7 inline-block rounded-full bg-violet text-white px-6 py-3 text-sm font-semibold"
         >
           Browse the shop
         </Link>

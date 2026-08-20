@@ -27,7 +27,7 @@ export function CartView() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/shop"
-            className="rounded-full bg-gradient-to-r from-violet to-cyan px-6 py-3 text-sm font-semibold text-ink"
+            className="rounded-full bg-violet text-white px-6 py-3 text-sm font-semibold"
           >
             Browse the shop
           </Link>
@@ -54,9 +54,9 @@ export function CartView() {
             <p className="text-sm text-cloud">
               Spend {money(toFreeShipping)} more for free delivery.
             </p>
-            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-black/[0.08]">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-violet to-cyan transition-all"
+                className="h-full rounded-full bg-violet text-white transition-all"
                 style={{ width: `${Math.min(100, (subtotal / site.freeShippingThreshold) * 100)}%` }}
               />
             </div>
@@ -197,7 +197,7 @@ export function CartView() {
 
           <Link
             href="/checkout"
-            className="mt-6 flex items-center justify-center rounded-full bg-gradient-to-r from-violet to-cyan px-6 py-3.5 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
+            className="mt-6 flex items-center justify-center rounded-full bg-violet text-white px-6 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
           >
             Go to checkout
           </Link>

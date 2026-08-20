@@ -166,7 +166,7 @@ export function AAvatar({ initials, hue = 12, size = 44 }: { initials: string; h
       style={{
         width: size,
         height: size,
-        background: `linear-gradient(140deg, hsl(${hue} 75% 52%), hsl(${(hue + 40) % 360} 65% 38%))`,
+        background: `hsl(${hue} 55% 44%)`,
       }}
       aria-hidden="true"
     >
@@ -226,14 +226,6 @@ export function AHero({
 }) {
   return (
     <section className="relative overflow-hidden border-b border-slate-line bg-paper-2">
-      <div
-        className="pointer-events-none absolute -right-40 -top-52 h-[34rem] w-[34rem] rounded-full bg-flame/10 blur-[110px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -left-40 bottom-0 h-[26rem] w-[26rem] rounded-full bg-indigo/10 blur-[110px]"
-        aria-hidden="true"
-      />
       <div className="container-x relative py-14 sm:py-20">
         {trail ? <ACrumbs trail={trail} /> : null}
         {eyebrow ? <AEyebrow>{eyebrow}</AEyebrow> : null}
@@ -270,24 +262,23 @@ export function CaseArt({ hue, className }: { hue: number; className?: string })
   return (
     <div
       className={cx("relative overflow-hidden", className)}
-      style={{
-        background: `linear-gradient(140deg, hsl(${hue} 68% 58%), hsl(${(hue + 45) % 360} 55% 34%))`,
-      }}
+      style={{ background: `hsl(${hue} 42% 90%)` }}
       aria-hidden="true"
     >
       <svg viewBox="0 0 400 300" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-        <g opacity="0.28" stroke="#fff" strokeWidth="1.2" fill="none">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <circle key={i} cx="330" cy="60" r={30 + i * 26} />
-          ))}
+        <g fill={`hsl(${hue} 52% 40%)`}>
+          <rect x="42" y="150" width="46" height="96" rx="8" fillOpacity="0.4" />
+          <rect x="104" y="112" width="46" height="134" rx="8" fillOpacity="0.6" />
+          <rect x="166" y="72" width="46" height="174" rx="8" fillOpacity="0.8" />
+          <rect x="228" y="38" width="46" height="208" rx="8" fillOpacity="1" />
         </g>
-        <g opacity="0.9">
-          <rect x="42" y="150" width="46" height="96" rx="8" fill="#fff" fillOpacity="0.35" />
-          <rect x="104" y="112" width="46" height="134" rx="8" fill="#fff" fillOpacity="0.55" />
-          <rect x="166" y="72" width="46" height="174" rx="8" fill="#fff" fillOpacity="0.75" />
-          <rect x="228" y="38" width="46" height="208" rx="8" fill="#fff" fillOpacity="0.95" />
-        </g>
-        <path d="M42 132 L127 96 L189 58 L251 26" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" />
+        <path
+          d="M42 132 L127 96 L189 58 L251 26"
+          stroke={`hsl(${hue} 52% 40%)`}
+          strokeWidth="3"
+          fill="none"
+          strokeLinecap="round"
+        />
       </svg>
     </div>
   );

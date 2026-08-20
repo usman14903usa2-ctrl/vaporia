@@ -22,7 +22,7 @@ export const categories: Category[] = [
     hue: 268,
     icon: "device",
     description:
-      "From pocket pod systems to 200W dual-battery mods, every device we stock is bench-tested for consistent wattage delivery, safe cell venting and real-world battery life. If it drifts more than 5% off its rated output, it does not make the shelf.",
+      "From pocket pod systems to dual-battery mods. If you are not sure which format suits you, the guided finder asks four questions and narrows it down — or just ask us.",
     subcategories: [
       {
         slug: "pod-systems",
@@ -53,7 +53,7 @@ export const categories: Category[] = [
     hue: 190,
     icon: "disposable",
     description:
-      "Pre-filled, pre-charged and ready out of the pouch. We only list disposables with mesh coils and honest puff counts — every figure on this page has been verified on a puff machine at a 3-second draw.",
+      "Pre-filled, pre-charged and ready out of the pouch. Puff counts shown are the manufacturer's own figures and are a theoretical maximum — treat them as a guide to relative capacity rather than a promise.",
     subcategories: [
       {
         slug: "under-5000-puffs",
@@ -84,7 +84,7 @@ export const categories: Category[] = [
     hue: 152,
     icon: "bottle",
     description:
-      "Over four hundred juices, all steeped, batch-coded and lab-reported. Filter by nicotine type, VG/PG ratio or flavour family — and if a bottle does not taste the way we described it, send it back.",
+      "Filter by nicotine type, VG/PG ratio or flavour family. Flavour descriptions are subjective by nature, so if a bottle does not taste the way we described it, send it back.",
     subcategories: [
       {
         slug: "freebase",
@@ -115,7 +115,7 @@ export const categories: Category[] = [
     hue: 32,
     icon: "coil",
     description:
-      "Genuine replacement coils and pods, verified against the manufacturer's authentication codes. Counterfeit mesh burns dry and tastes it — we buy direct so you never find out what that is like.",
+      "Replacement coils and pods bought direct or through authorised distributors. Counterfeit mesh burns dry and tastes it, which is why we do not buy on the grey market.",
     subcategories: [
       {
         slug: "replacement-coils",
@@ -172,7 +172,7 @@ export const categories: Category[] = [
     hue: 340,
     icon: "bundle",
     description:
-      "Curated multipacks and hardware bundles priced below the sum of their parts. Stock rotates weekly and clearance lines are final sale — when a bundle sells out it does not come back.",
+      "Multipacks and hardware bundles priced below the sum of their parts. Clearance lines are final sale.",
     subcategories: [
       {
         slug: "starter-bundles",

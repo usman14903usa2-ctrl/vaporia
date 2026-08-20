@@ -14,8 +14,6 @@ export type Product = {
   subcategory: string;
   price: number;
   compareAt?: number;
-  rating: number;
-  reviewCount: number;
   short: string;
   description: string;
   features: string[];
@@ -45,9 +43,7 @@ export const products: Product[] = [
     subcategory: "pod-systems",
     price: 34.99,
     compareAt: 44.99,
-    rating: 4.8,
-    reviewCount: 412,
-    short: "Our best-selling refillable pod. 900mAh, magnetic pods, draw-activated.",
+    short: "900mAh, magnetic pods, draw-activated.",
     description:
       "The X2 is the device we hand people who are done buying a disposable every four days. A 900mAh cell gets most vapers through a full day, the magnetic pods click in without a fight, and the airflow ring is stiff enough that it does not drift in a pocket. USB-C charging takes it from flat to full in 38 minutes, and the pod window is genuinely readable in daylight — a small thing that turns out to matter every single day.",
     features: [
@@ -67,7 +63,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Colour", values: HW_COLORS }],
     stock: 64,
-    badges: ["Bestseller"],
+    badges: [],
     hue: 268,
     icon: "device",
     releasedAt: "2025-09-12",
@@ -80,8 +76,6 @@ export const products: Product[] = [
     category: "devices",
     subcategory: "pod-systems",
     price: 24.99,
-    rating: 4.6,
-    reviewCount: 208,
     short: "The lightest kit we sell — 42g loaded, with a 650mAh cell.",
     description:
       "Forty-two grams with a full pod in it. The Air exists for people who want the device to disappear: no screen, no button, one airflow setting tuned for a tight mouth-to-lung draw at 20mg salts. Battery life is honest rather than heroic, so we ship it with a short braided cable you can leave at a desk.",
@@ -115,8 +109,6 @@ export const products: Product[] = [
     category: "devices",
     subcategory: "pod-systems",
     price: 49.99,
-    rating: 4.7,
-    reviewCount: 156,
     short: "Pod convenience with a real chipset — variable wattage to 30W.",
     description:
       "A pod system for people who miss having controls. The RX runs a proper regulated board with wattage adjustment in 0.1W steps, a boost mode for the first two seconds of a draw, and a colour screen that shows coil resistance and puff count. It takes both 0.4Ω restricted-lung and 1.0Ω MTL pods, which effectively makes it two devices.",
@@ -137,7 +129,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Colour", values: HW_COLORS }],
     stock: 31,
-    badges: ["Staff pick"],
+    badges: [],
     hue: 288,
     icon: "device",
     releasedAt: "2026-01-20",
@@ -151,8 +143,6 @@ export const products: Product[] = [
     subcategory: "box-mods",
     price: 79.99,
     compareAt: 99.99,
-    rating: 4.9,
-    reviewCount: 289,
     short: "200W dual 18650 mod with temperature control and custom curves.",
     description:
       "The Titan is a workhorse. Zinc alloy frame, sprung 510 pin, and a board that holds its set wattage across the whole discharge curve rather than sagging at 3.6V like cheaper chips do. Temperature control covers Ni200, Ti and SS316L, and the curve editor lets you set five two-second segments — genuinely useful for taming a fresh mesh coil.",
@@ -174,7 +164,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Colour", values: ["Carbon", "Gunmetal", "Racing Red", "Olive"] }],
     stock: 42,
-    badges: ["Bestseller", "Award winner"],
+    badges: [],
     hue: 20,
     icon: "device",
     releasedAt: "2025-11-02",
@@ -187,8 +177,6 @@ export const products: Product[] = [
     category: "devices",
     subcategory: "box-mods",
     price: 54.99,
-    rating: 4.5,
-    reviewCount: 174,
     short: "Single 21700, 80W, and small enough to forget you are carrying it.",
     description:
       "Most single-cell mods make you choose between size and stability. The Mini 80 splits the difference with a short 21700 tube and a board that will happily run a 0.15Ω mesh at 65W until the cell gives up. The fire button has a satisfying click and a lock-out you can actually reach one-handed.",
@@ -221,8 +209,6 @@ export const products: Product[] = [
     category: "devices",
     subcategory: "vape-pens",
     price: 27.5,
-    rating: 4.4,
-    reviewCount: 96,
     short: "Slim 1500mAh pen with a 2ml top-fill tank and one button.",
     description:
       "A pen in the original sense: a battery, a tank and a button. The V3 adds a 1500mAh cell so it lasts a full day of MTL use, and a tank that fills from the top without unscrewing anything from the battery. If you learned to vape on a cigalike and never wanted more than that, this is the modern version.",
@@ -256,11 +242,9 @@ export const products: Product[] = [
     subcategory: "vape-pens",
     price: 21.99,
     compareAt: 29.99,
-    rating: 4.2,
-    reviewCount: 61,
     short: "All-in-one pen at pocket-money pricing. Two coils in the box.",
     description:
-      "The Slim is the cheapest device we are willing to put our name next to. It will not win awards, but the coils last, the battery charges over USB-C rather than micro-USB, and at this price it makes a sensible second device to keep in a coat pocket or a car door.",
+      "An entry-level all-in-one pen. The coils are inexpensive, it charges over USB-C rather than micro-USB, and it makes a sensible second device to keep in a coat pocket or a car door.",
     features: [
       "1100mAh cell, 78g total weight",
       "1.8ml integrated tank",
@@ -276,7 +260,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Colour", values: ["Black", "Graphite", "Teal"] }],
     stock: 120,
-    badges: ["Budget pick"],
+    badges: [],
     hue: 176,
     icon: "device",
     releasedAt: "2024-11-25",
@@ -290,8 +274,6 @@ export const products: Product[] = [
     subcategory: "starter-kits",
     price: 39.99,
     compareAt: 54.99,
-    rating: 4.8,
-    reviewCount: 331,
     short: "Device, four coils, cable, case and a 10ml salt of your choice.",
     description:
       "Built for the first week rather than the first hour. You get a Nimbus X2, four coils — enough for roughly a month — a hard case, a braided cable and a 10ml nicotine salt in the flavour you pick at checkout. There is also a printed one-page guide that explains priming, because a dry hit on day one is why most people give up.",
@@ -314,7 +296,7 @@ export const products: Product[] = [
       { label: "Strength", values: SALT_STRENGTHS },
     ],
     stock: 48,
-    badges: ["Bestseller", "Best for beginners"],
+    badges: [],
     hue: 262,
     icon: "device",
     releasedAt: "2025-10-01",
@@ -327,8 +309,6 @@ export const products: Product[] = [
     category: "devices",
     subcategory: "starter-kits",
     price: 64.99,
-    rating: 4.7,
-    reviewCount: 142,
     short: "A four-week plan: device, coils and a stepped-down nicotine schedule.",
     description:
       "Four bottles, each a step down in strength, plus the hardware to use them. Week one starts at 20mg, week four finishes at 6mg, and the enclosed card tells you when to switch. It is not medical advice and we say so on the box — it is simply the schedule that our customer service team has watched work for the last three years.",
@@ -350,7 +330,7 @@ export const products: Product[] = [
       { label: "Colour", values: HW_COLORS },
     ],
     stock: 26,
-    badges: ["Staff pick"],
+    badges: [],
     hue: 150,
     icon: "device",
     releasedAt: "2026-02-14",
@@ -365,13 +345,10 @@ export const products: Product[] = [
     category: "disposables",
     subcategory: "under-5000-puffs",
     price: 6.99,
-    rating: 4.3,
-    reviewCount: 520,
-    short: "3,000 verified puffs, mesh coil, twelve flavours.",
+    short: "3,000 puffs, mesh coil, twelve flavours.",
     description:
-      "Small, light and honest about its numbers — we measured 3,050 puffs at a three-second draw before the flavour dropped off. The mesh coil keeps the last third tasting like the first, which is the part cheaper disposables get wrong.",
+      "A small, light disposable with a mesh coil, rated by the manufacturer at around 3,000 puffs. Real-world figures vary with draw length and technique.",
     features: [
-      "3,000 puffs verified on a puff machine",
       "Mesh coil for consistent flavour to the end",
       "6.5ml prefilled, 20mg nicotine salt",
       "USB-C rechargeable 500mAh cell",
@@ -385,7 +362,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Flavour", values: [...FLAVOURS_FRUIT, ...FLAVOURS_MENTHOL] }],
     stock: 240,
-    badges: ["Bestseller"],
+    badges: [],
     hue: 190,
     icon: "disposable",
     releasedAt: "2025-08-08",
@@ -399,8 +376,6 @@ export const products: Product[] = [
     subcategory: "under-5000-puffs",
     price: 5.49,
     compareAt: 6.99,
-    rating: 4.1,
-    reviewCount: 288,
     short: "The pocket backup. Non-rechargeable, 2,500 puffs, eight flavours.",
     description:
       "A deliberately simple device for the glovebox or the bottom of a bag. No charging port, no screen — just a sealed 2,500-puff unit that will still work in six months when you need it. Sold in singles or discounted five-packs.",
@@ -434,13 +409,11 @@ export const products: Product[] = [
     category: "disposables",
     subcategory: "5000-10000-puffs",
     price: 11.99,
-    rating: 4.6,
-    reviewCount: 674,
     short: "8,000 puffs, dual mesh, adjustable airflow and a charge readout.",
     description:
-      "The sweet spot of the range. Dual mesh coils, an airflow collar with four positions, and a small e-ink strip that shows remaining charge and liquid. For most people this is one to two weeks of use, which works out cheaper per day than any of our smaller disposables.",
+      "Dual mesh coils, an airflow collar with four positions, and a small e-ink strip that shows remaining charge and liquid. For most people this is one to two weeks of use, which works out cheaper per day than any of our smaller disposables.",
     features: [
-      "≈8,000 puffs verified",
+      "≈8,000 puffs",
       "Dual mesh coil array",
       "Four-position airflow collar",
       "E-ink charge and liquid indicator",
@@ -457,7 +430,7 @@ export const products: Product[] = [
       { label: "Pack size", values: ["Single", "3-pack"] },
     ],
     stock: 180,
-    badges: ["Bestseller", "Editor's choice"],
+    badges: [],
     hue: 208,
     icon: "disposable",
     releasedAt: "2025-12-06",
@@ -471,8 +444,6 @@ export const products: Product[] = [
     subcategory: "5000-10000-puffs",
     price: 9.99,
     compareAt: 12.99,
-    rating: 4.4,
-    reviewCount: 402,
     short: "6,000 puffs in a flat, phone-friendly body that sits in a pocket.",
     description:
       "Flat rather than cylindrical, which sounds trivial until you carry one for a week. The Halo has a soft-touch shell, a slightly warmer draw than the Driftaway line, and one of the better tobacco flavours on the market if that is what you are after.",
@@ -503,11 +474,9 @@ export const products: Product[] = [
     category: "disposables",
     subcategory: "10000-plus-puffs",
     price: 16.99,
-    rating: 4.7,
-    reviewCount: 231,
     short: "15,000 puffs, full colour screen, dual mode power output.",
     description:
-      "The largest disposable we will stock. A colour screen shows liquid and battery to the percent, and a mode switch drops the output for a longer, cooler draw when you want the device to last. At 15,000 puffs this is a month for most people and it is priced accordingly.",
+      "The largest-capacity disposable in the range. A colour screen shows liquid and battery to the percent, and a mode switch drops the output for a longer, cooler draw when you want the device to last. At 15,000 puffs this is a month for most people and it is priced accordingly.",
     features: [
       "≈15,000 puffs in standard mode",
       "1.1\" colour screen with percentage readouts",
@@ -536,8 +505,6 @@ export const products: Product[] = [
     category: "disposables",
     subcategory: "10000-plus-puffs",
     price: 13.99,
-    rating: 4.5,
-    reviewCount: 168,
     short: "12,000 puffs without the screen — the same coil, a lower price.",
     description:
       "Identical internals to the 15000 Max minus the colour display and boost mode, which knocks four pounds off the price. A four-LED strip covers battery level. If you never looked at the percentage anyway, this is the one to buy.",
@@ -555,7 +522,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Flavour", values: [...FLAVOURS_FRUIT, ...FLAVOURS_MENTHOL] }],
     stock: 110,
-    badges: ["Value pick"],
+    badges: [],
     hue: 258,
     icon: "disposable",
     releasedAt: "2026-01-08",
@@ -568,8 +535,6 @@ export const products: Product[] = [
     category: "disposables",
     subcategory: "nicotine-free",
     price: 9.49,
-    rating: 4.2,
-    reviewCount: 97,
     short: "Nicotine-free at 6,000 puffs — the last step of a step-down plan.",
     description:
       "Zero nicotine, same flavour formulation as the standard 6000. Most people buy this as the final stage of a taper, when the habit is the thing left to unpick rather than the nicotine. Flavour is slightly brighter without the salt, which some people prefer outright.",
@@ -601,8 +566,6 @@ export const products: Product[] = [
     subcategory: "nicotine-free",
     price: 7.99,
     compareAt: 9.99,
-    rating: 4.0,
-    reviewCount: 54,
     short: "A single-flavour 0mg device: cold mint, nothing else.",
     description:
       "One flavour, no nicotine, 4,000 puffs. We stock it because a surprising number of people asked for exactly this and nothing more complicated.",
@@ -629,8 +592,6 @@ export const products: Product[] = [
     category: "e-liquids",
     subcategory: "freebase",
     price: 14.99,
-    rating: 4.7,
-    reviewCount: 388,
     short: "70/30 freebase shortfill-style juice in a 100ml bottle.",
     description:
       "Sharp blue raspberry with a cooling finish that stops short of full menthol. Mixed at 70VG, steeped for fourteen days before it ships, and batch-coded on the neck label so you can look up the lab report. Best between 40 and 60W on a 0.2Ω mesh.",
@@ -650,7 +611,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Nicotine", values: ["0mg", "3mg (2 shots added)", "6mg (4 shots added)"] }],
     stock: 130,
-    badges: ["Bestseller"],
+    badges: [],
     hue: 205,
     icon: "bottle",
     releasedAt: "2025-06-11",
@@ -663,9 +624,7 @@ export const products: Product[] = [
     category: "e-liquids",
     subcategory: "freebase",
     price: 14.99,
-    rating: 4.8,
-    reviewCount: 421,
-    short: "The bakery benchmark: bourbon vanilla, egg custard, a little butter.",
+    short: "Bourbon vanilla, egg custard, a little butter.",
     description:
       "Custards are hard to get right and easy to get sickly. This one leans on bourbon vanilla rather than sugar, with just enough butter note to give it weight. It darkens in the bottle as it steeps — that is the vanillin oxidising and it is meant to happen.",
     features: [
@@ -684,7 +643,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Nicotine", values: ["0mg", "3mg (2 shots added)", "6mg (4 shots added)"] }],
     stock: 108,
-    badges: ["Award winner"],
+    badges: [],
     hue: 42,
     icon: "bottle",
     releasedAt: "2025-01-29",
@@ -697,8 +656,6 @@ export const products: Product[] = [
     category: "e-liquids",
     subcategory: "freebase",
     price: 15.99,
-    rating: 4.5,
-    reviewCount: 173,
     short: "A dry, unsweetened tobacco with walnut and a thin line of caramel.",
     description:
       "Most tobacco liquids are actually dessert liquids wearing a hat. This one is dry: cured leaf, walnut skin, and a caramel note thin enough that you notice it only on the exhale. It is the flavour we sell most of to people who switched more than a year ago.",
@@ -732,11 +689,9 @@ export const products: Product[] = [
     subcategory: "nicotine-salts",
     price: 4.49,
     compareAt: 5.99,
-    rating: 4.6,
-    reviewCount: 612,
     short: "Ripe mango and passionfruit in a 50/50 salt for pods.",
     description:
-      "Our highest-volume salt. Mango carries the body, passionfruit gives it the sharp edge, and the 50/50 base wicks in even the tightest 1.2Ω coil. Available in 10mg for all-day use and 20mg for anyone in their first month off cigarettes.",
+      "Mango carries the body, passionfruit gives it the sharp edge, and the 50/50 base wicks in even the tightest 1.2Ω coil. Available in 10mg for all-day use and 20mg for anyone in their first month off cigarettes.",
     features: [
       "10ml TPD-compliant bottle",
       "50VG / 50PG — wicks in any pod",
@@ -756,7 +711,7 @@ export const products: Product[] = [
       { label: "Pack size", values: ["Single", "4 for 3", "10-pack"] },
     ],
     stock: 420,
-    badges: ["Bestseller"],
+    badges: [],
     hue: 34,
     icon: "bottle",
     releasedAt: "2025-04-02",
@@ -769,8 +724,6 @@ export const products: Product[] = [
     category: "e-liquids",
     subcategory: "nicotine-salts",
     price: 4.49,
-    rating: 4.5,
-    reviewCount: 344,
     short: "Cold peppermint with a spearmint back note. Nothing sweet.",
     description:
       "A properly cold mint that does not taste of chewing gum. We use two cooling agents at low concentration rather than one at a high one, which gives the chill without the numbness people complain about in cheaper mint salts.",
@@ -805,8 +758,6 @@ export const products: Product[] = [
     category: "e-liquids",
     subcategory: "nicotine-salts",
     price: 4.99,
-    rating: 4.4,
-    reviewCount: 201,
     short: "Caramelised biscuit, espresso and steamed milk.",
     description:
       "A dessert salt that works as an all-day flavour, which is rare. The espresso keeps it from getting cloying and the biscuit note is spiced rather than simply sweet. Coil life is shorter than our fruits — expect ten days on a 1.0Ω mesh.",
@@ -841,8 +792,6 @@ export const products: Product[] = [
     category: "e-liquids",
     subcategory: "shortfills",
     price: 9.99,
-    rating: 4.6,
-    reviewCount: 254,
     short: "50ml shortfill in a 60ml bottle — room for one nic shot.",
     description:
       "Watermelon that tastes like the fruit rather than the sweet. Cooling is set low so it reads as refreshing rather than icy. Add a single 18mg shot for 3mg, which is where most sub-ohm vapers land.",
@@ -875,8 +824,6 @@ export const products: Product[] = [
     subcategory: "shortfills",
     price: 9.99,
     compareAt: 12.99,
-    rating: 4.3,
-    reviewCount: 139,
     short: "Black cherry over a dry cola base with a faint fizz note.",
     description:
       "Cola flavours usually taste flat in vapour. This one uses a citrus-forward cola base that reads as carbonated, with black cherry layered on top rather than mixed in. Divisive, and the reviews reflect that — read a few before you buy.",
@@ -906,8 +853,6 @@ export const products: Product[] = [
     category: "e-liquids",
     subcategory: "nic-shots",
     price: 1.19,
-    rating: 4.7,
-    reviewCount: 903,
     short: "Unflavoured 70/30 booster. One shot takes 50ml to 3mg.",
     description:
       "Pharmaceutical-grade nicotine in a 70VG base, unflavoured, so it will not shift the profile of the shortfill you are mixing it into. Shake for thirty seconds after adding — the VG needs help to combine.",
@@ -926,7 +871,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Pack size", values: ["Single", "5-pack", "10-pack"] }],
     stock: 900,
-    badges: ["Essential"],
+    badges: [],
     hue: 210,
     icon: "bottle",
     releasedAt: "2024-08-01",
@@ -939,8 +884,6 @@ export const products: Product[] = [
     category: "e-liquids",
     subcategory: "nic-shots",
     price: 1.49,
-    rating: 4.6,
-    reviewCount: 468,
     short: "Salt-based booster for a smoother hit in high-VG mixes.",
     description:
       "The salt version of our standard shot. Use it when you want a shortfill to hit smoothly at 6mg or above — freebase at that strength in a sub-ohm tank is harsher than most people enjoy.",
@@ -972,8 +915,6 @@ export const products: Product[] = [
     category: "coils-and-pods",
     subcategory: "replacement-pods",
     price: 8.99,
-    rating: 4.6,
-    reviewCount: 517,
     short: "Genuine X2 and Air pods in 0.6Ω and 1.0Ω mesh.",
     description:
       "The pods that come with the device, sold three at a time. Each is laser-etched with an authentication code you can check on the manufacturer's site — worth doing, because counterfeit Nimbus pods are common and they leak.",
@@ -992,7 +933,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Resistance", values: ["0.6Ω mesh (RDL)", "1.0Ω mesh (MTL)"] }],
     stock: 340,
-    badges: ["Bestseller"],
+    badges: [],
     hue: 268,
     icon: "coil",
     releasedAt: "2025-09-12",
@@ -1005,8 +946,6 @@ export const products: Product[] = [
     category: "coils-and-pods",
     subcategory: "replacement-pods",
     price: 10.49,
-    rating: 4.5,
-    reviewCount: 188,
     short: "3ml pods for the Stratos RX in 0.4Ω and 1.0Ω.",
     description:
       "Larger 3ml pods with a side-fill port that seals properly — a fix for the first-generation pods that seeped when carried upside down. The 0.4Ω is the one to buy if you run the RX above 20W.",
@@ -1037,8 +976,6 @@ export const products: Product[] = [
     subcategory: "replacement-coils",
     price: 13.99,
     compareAt: 17.99,
-    rating: 4.8,
-    reviewCount: 726,
     short: "0.15Ω and 0.2Ω mesh heads for the Ironclad tank range.",
     description:
       "Kanthal mesh in a wide-bore housing with generous wicking ports. Prime them properly — five drops on each port and five minutes standing — and you will get a fortnight out of each at 60W. Skip that and you will get four days.",
@@ -1057,7 +994,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Resistance", values: ["0.15Ω (60 – 80W)", "0.2Ω (45 – 65W)"] }],
     stock: 260,
-    badges: ["Bestseller"],
+    badges: [],
     hue: 18,
     icon: "coil",
     releasedAt: "2025-11-02",
@@ -1070,11 +1007,9 @@ export const products: Product[] = [
     category: "coils-and-pods",
     subcategory: "replacement-coils",
     price: 10.99,
-    rating: 4.3,
-    reviewCount: 312,
     short: "0.8Ω and 1.2Ω heads for the Vector pen and tank range.",
     description:
-      "Round-wire and mesh options for the Vector series. The 1.2Ω is the longest-lasting coil we sell — customers regularly report three weeks on 50/50 salts, which is unusual for anything at this price.",
+      "Round-wire and mesh options for the Vector series. The 1.2Ω is the higher-resistance option and generally lasts longer on 50/50 salts.",
     features: [
       "Five coils per pack",
       "0.8Ω mesh or 1.2Ω round wire",
@@ -1101,8 +1036,6 @@ export const products: Product[] = [
     category: "coils-and-pods",
     subcategory: "rba-rda",
     price: 32.99,
-    rating: 4.7,
-    reviewCount: 118,
     short: "Two-post dual-coil deck with a squonk pin in the box.",
     description:
       "A postless deck would be easier to build on, but the two-post design here makes coil alignment obvious for people who are still learning. Airflow enters below the coils at an angle, which keeps the flavour tight without the whistle you get from side-airflow decks.",
@@ -1121,7 +1054,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Finish", values: ["Stainless", "Black", "Gold"] }],
     stock: 38,
-    badges: ["Staff pick"],
+    badges: [],
     hue: 44,
     icon: "coil",
     releasedAt: "2025-08-19",
@@ -1134,8 +1067,6 @@ export const products: Product[] = [
     category: "coils-and-pods",
     subcategory: "rba-rda",
     price: 8.49,
-    rating: 4.4,
-    reviewCount: 205,
     short: "Hand-wound 0.3Ω aliens, matched in pairs.",
     description:
       "Ten hand-wound alien coils, resistance-matched into pairs so a dual build fires evenly without a rebuild. 3mm inner diameter, Ni80, and each pair comes taped to a card with its measured resistance written on it.",
@@ -1168,8 +1099,6 @@ export const products: Product[] = [
     category: "accessories",
     subcategory: "batteries-chargers",
     price: 12.99,
-    rating: 4.8,
-    reviewCount: 349,
     short: "Authentic 4000mAh 30A cell with a verified CDR.",
     description:
       "Genuine cells, sourced from an authorised distributor, with the continuous discharge rating stated honestly at 30A rather than the fantasy numbers wrapped cells often carry. Ships in a plastic case — never carry a bare cell in a pocket with keys.",
@@ -1188,7 +1117,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Quantity", values: ["Single", "Matched pair", "Matched set of 4"] }],
     stock: 190,
-    badges: ["Bestseller"],
+    badges: [],
     hue: 200,
     icon: "accessory",
     releasedAt: "2025-03-27",
@@ -1202,8 +1131,6 @@ export const products: Product[] = [
     subcategory: "batteries-chargers",
     price: 29.99,
     compareAt: 37.99,
-    rating: 4.7,
-    reviewCount: 162,
     short: "Four independent bays with per-cell diagnostics and a discharge mode.",
     description:
       "Each bay charges independently and reports voltage, capacity and internal resistance on the LCD — the last of those is the number that tells you when a cell is on the way out. It also has a discharge mode for storage charging, which will extend the life of cells you do not use often.",
@@ -1222,7 +1149,7 @@ export const products: Product[] = [
     ],
     options: [],
     stock: 58,
-    badges: ["Staff pick"],
+    badges: [],
     hue: 186,
     icon: "accessory",
     releasedAt: "2025-06-30",
@@ -1235,8 +1162,6 @@ export const products: Product[] = [
     category: "accessories",
     subcategory: "tanks",
     price: 26.99,
-    rating: 4.6,
-    reviewCount: 244,
     short: "5ml bubble glass, top fill, and airflow that actually seals shut.",
     description:
       "A 25mm sub-ohm tank with a slide-to-open top fill and a bottom airflow ring that closes properly — useful for transport. Comes with a 4ml straight glass as well as the 5ml bubble, plus a spare seal kit, which is the part everyone loses.",
@@ -1268,8 +1193,6 @@ export const products: Product[] = [
     category: "accessories",
     subcategory: "tanks",
     price: 22.99,
-    rating: 4.5,
-    reviewCount: 131,
     short: "A proper mouth-to-lung tank with a six-position airflow pin.",
     description:
       "Built for tight draws and high-PG liquids. The airflow pin goes down to 0.8mm, which is genuinely cigarette-like, and the tapered chimney keeps the flavour concentrated rather than airy. Not the tank for clouds and it does not pretend to be.",
@@ -1301,8 +1224,6 @@ export const products: Product[] = [
     category: "accessories",
     subcategory: "cases-lanyards",
     price: 14.99,
-    rating: 4.6,
-    reviewCount: 187,
     short: "EVA shell with cut foam for a device, four bottles and coils.",
     description:
       "Cut foam holds a pod device, four 10ml bottles and a coil pack without any of it moving. Water-resistant zip, a mesh lid pocket for cables, and a shell that survives being sat on — we tested that part accidentally and then deliberately.",
@@ -1334,8 +1255,6 @@ export const products: Product[] = [
     subcategory: "cases-lanyards",
     price: 6.49,
     compareAt: 8.99,
-    rating: 4.1,
-    reviewCount: 88,
     short: "Adjustable lanyard with three silicone sleeves for common pods.",
     description:
       "A nylon lanyard with a breakaway clasp and three interchangeable silicone sleeves sized for the most common pod devices. The breakaway matters — a fixed lanyard around a neck is a genuinely bad idea.",
@@ -1365,8 +1284,6 @@ export const products: Product[] = [
     category: "accessories",
     subcategory: "cotton-wire",
     price: 5.99,
-    rating: 4.7,
-    reviewCount: 276,
     short: "Unbleached Japanese cotton, no break-in taste.",
     description:
       "Unbleached, unprocessed cotton in pre-cut strips that pull to width without shredding. There is no chemical off-taste on the first few pulls, which is the whole reason to pay more than the pharmacy pad price.",
@@ -1396,8 +1313,6 @@ export const products: Product[] = [
     category: "accessories",
     subcategory: "cotton-wire",
     price: 19.99,
-    rating: 4.5,
-    reviewCount: 94,
     short: "Fourteen tools in a zip roll, including a decent ohm reader.",
     description:
       "Ceramic tweezers, coil jig, flush cutters, four screwdrivers, tweezers, scissors and a 510 ohm reader in a canvas roll. The ohm reader alone is normally fifteen pounds, which makes the rest of the kit close to free.",
@@ -1431,11 +1346,9 @@ export const products: Product[] = [
     subcategory: "starter-bundles",
     price: 59.99,
     compareAt: 84.95,
-    rating: 4.8,
-    reviewCount: 176,
     short: "Nimbus X2, six pods, two salts and a hard case. Save £25.",
     description:
-      "The bundle our staff put together for friends. A Nimbus X2, six pods — around two months — two 10ml salts in flavours you choose, and the hard case to keep it all together. Priced twenty-five pounds under the sum of its parts.",
+      "A Nimbus X2, six pods — around two months — two 10ml salts in flavours you choose, and the hard case to keep it all together. Priced twenty-five pounds under the sum of its parts.",
     features: [
       "Nimbus X2 device",
       "6 × replacement pods",
@@ -1454,7 +1367,7 @@ export const products: Product[] = [
       { label: "Flavour 2", values: [...FLAVOURS_FRUIT, ...FLAVOURS_DESSERT] },
     ],
     stock: 34,
-    badges: ["Save £25", "Bestseller"],
+    badges: [],
     hue: 272,
     icon: "bundle",
     releasedAt: "2025-10-01",
@@ -1468,8 +1381,6 @@ export const products: Product[] = [
     subcategory: "starter-bundles",
     price: 129.99,
     compareAt: 169.95,
-    rating: 4.9,
-    reviewCount: 88,
     short: "Titan 200, Storm tank, two 21700 cells, charger and five coils.",
     description:
       "A complete sub-ohm setup with nothing missing: the Titan 200 mod, the Storm tank, a matched pair of 21700 cells, the quad charger and five mesh coils. Buy this instead of assembling it piece by piece and you save forty pounds.",
@@ -1490,7 +1401,7 @@ export const products: Product[] = [
       { label: "Coil", values: ["0.15Ω (60 – 80W)", "0.2Ω (45 – 65W)"] },
     ],
     stock: 18,
-    badges: ["Save £40"],
+    badges: [],
     hue: 22,
     icon: "bundle",
     releasedAt: "2025-11-20",
@@ -1504,11 +1415,9 @@ export const products: Product[] = [
     subcategory: "liquid-multipacks",
     price: 32.99,
     compareAt: 44.9,
-    rating: 4.7,
-    reviewCount: 264,
     short: "Ten 10ml salts across the fruit range at £3.30 a bottle.",
     description:
-      "Pick ten from the fruit line at the lowest per-bottle price we do. Mix strengths freely — the discount is on the count, not the mix. This is how most of our regulars buy liquid.",
+      "Pick ten from the fruit line at a reduced per-bottle price. Mix strengths freely — the discount is on the count, not the mix. This is how most of our regulars buy liquid.",
     features: [
       "10 × 10ml nicotine salts",
       "Choose any fruit flavours, any strengths",
@@ -1522,7 +1431,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Strength", values: ["All 10mg", "All 20mg", "Mixed (we choose)"] }],
     stock: 88,
-    badges: ["Best value"],
+    badges: [],
     hue: 340,
     icon: "bundle",
     releasedAt: "2025-04-02",
@@ -1536,8 +1445,6 @@ export const products: Product[] = [
     subcategory: "liquid-multipacks",
     price: 34.99,
     compareAt: 44.72,
-    rating: 4.6,
-    reviewCount: 149,
     short: "Four 50ml shortfills with four matching nic shots included.",
     description:
       "Two hundred millilitres of liquid and the shots to bring it all to 3mg, in one box. Choose four flavours from the Cloudline shortfill range and we will add the correct number of boosters at no extra cost.",
@@ -1568,8 +1475,6 @@ export const products: Product[] = [
     subcategory: "clearance",
     price: 39.99,
     compareAt: 99.99,
-    rating: 4.2,
-    reviewCount: 311,
     short: "One end-of-line mod worth £70 – £110. Final sale.",
     description:
       "Discontinued and end-of-line hardware, boxed at random. Every box contains a working regulated mod with a retail price between seventy and a hundred and ten pounds, plus a tank or coil pack. No returns, no exchanges, no requests — that is the deal, and it is why the price is what it is.",
@@ -1600,8 +1505,6 @@ export const products: Product[] = [
     subcategory: "clearance",
     price: 17.99,
     compareAt: 39.92,
-    rating: 4.0,
-    reviewCount: 142,
     short: "Eight bottles within four months of best-before. 55% off.",
     description:
       "Liquid does not expire so much as slowly change — colour deepens, flavour softens. These bottles are within four months of their best-before date and priced at fifty-five per cent off because of it. Flavours are our choice. Final sale.",
@@ -1618,7 +1521,7 @@ export const products: Product[] = [
     ],
     options: [{ label: "Strength", values: ["10mg", "20mg", "Mixed"] }],
     stock: 41,
-    badges: ["55% off", "Final sale"],
+    badges: ["Final sale"],
     hue: 190,
     icon: "bundle",
     releasedAt: "2026-03-05",
@@ -1635,7 +1538,17 @@ export const productsByCategory = (categorySlug: string) =>
 export const productsBySubcategory = (categorySlug: string, subSlug: string) =>
   products.filter((p) => p.category === categorySlug && p.subcategory === subSlug);
 
-export const bestsellers = products.filter((p) => p.badges.includes("Bestseller"));
+// A curated selection for the homepage — not a sales claim.
+export const featured = products.filter((p) => [
+  "nimbus-x2-pod-system",
+  "driftaway-8000-pro",
+  "saltworks-mango-passion-10ml",
+  "titan-200-dual-mod",
+  "cloudline-blue-raspberry-100ml",
+  "nimbus-replacement-pods-3pk",
+  "first-cloud-starter-kit",
+  "cellcraft-21700-battery",
+].includes(p.slug));
 
 export const newArrivals = [...products]
   .sort((a, b) => b.releasedAt.localeCompare(a.releasedAt))
@@ -1653,7 +1566,7 @@ export const relatedProducts = (product: Product, limit = 4) =>
         (p.subcategory === product.subcategory ? 4 : 0) +
         (p.category === product.category ? 2 : 0) +
         (p.brand === product.brand ? 1 : 0);
-      return score(b) - score(a) || b.rating - a.rating;
+      return score(b) - score(a) || a.price - b.price;
     })
     .slice(0, limit);
 

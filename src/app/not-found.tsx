@@ -4,10 +4,6 @@ import { categories } from "@/lib/categories";
 export default function NotFound() {
   return (
     <main id="main" className="relative flex min-h-screen items-center overflow-hidden">
-      <div
-        className="pointer-events-none absolute -left-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-violet/20 blur-[120px]"
-        aria-hidden="true"
-      />
       <div className="container-x relative py-24 text-center">
         <p className="font-mono text-sm tracking-[0.3em] text-violet-soft">ERROR 404</p>
         <h1 className="mx-auto mt-6 max-w-2xl font-display text-4xl font-semibold leading-tight tracking-tight text-cloud sm:text-5xl">
@@ -20,7 +16,7 @@ export default function NotFound() {
         <div className="mt-9 flex flex-wrap justify-center gap-3">
           <Link
             href="/shop"
-            className="rounded-full bg-gradient-to-r from-violet to-cyan px-7 py-3.5 text-sm font-semibold text-ink"
+            className="rounded-full bg-violet text-white px-7 py-3.5 text-sm font-semibold"
           >
             Shop everything
           </Link>

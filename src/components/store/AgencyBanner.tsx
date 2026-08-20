@@ -2,18 +2,10 @@ import Link from "next/link";
 
 export function AgencyBanner() {
   return (
-    <div className="relative z-50 overflow-hidden border-b border-white/10 bg-[linear-gradient(100deg,#4c1d95,#0e7490_48%,#065f46)]">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(115deg, rgba(255,255,255,0.08) 0 12px, transparent 12px 30px)",
-        }}
-        aria-hidden="true"
-      />
+    <div className="relative z-50 overflow-hidden border-b border-white/10 bg-violet">
       <Link
         href="/services"
-        className="group relative flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2.5 text-center text-sm text-white transition-colors hover:bg-white/5"
+        className="group relative flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2.5 text-center text-sm text-white transition-colors hover:bg-white/10"
       >
         <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.16em]">
           <span className="relative flex h-1.5 w-1.5">

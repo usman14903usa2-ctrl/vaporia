@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useStore } from "@/context/StoreProvider";
 import { ProductArt } from "@/components/ui/ProductArt";
-import { Badge, Stars } from "@/components/ui/Primitives";
+import { Badge } from "@/components/ui/Primitives";
 import { money, cx } from "@/lib/format";
 import type { Product } from "@/lib/products";
 
@@ -17,7 +17,7 @@ export function ProductCard({ product, compact = false }: { product: Product; co
   const defaults = Object.fromEntries(product.options.map((o) => [o.label, o.values[0]]));
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-violet/40 hover:shadow-[0_24px_60px_-30px_rgba(139,92,246,0.6)]">
+    <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-violet/40 hover:shadow-[0_24px_50px_-28px_rgba(124,58,237,0.3)]">
       <Link href={`/product/${product.slug}`} className="relative block">
         <ProductArt
           hue={product.hue}
@@ -46,7 +46,7 @@ export function ProductCard({ product, compact = false }: { product: Product; co
           "absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur transition-colors",
           wished
             ? "border-rose/50 bg-rose/20 text-rose"
-            : "border-white/15 bg-ink/50 text-cloud hover:border-rose/50 hover:text-rose",
+            : "border-black/10 bg-ink/50 text-cloud hover:border-rose/50 hover:text-rose",
         )}
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill={wished ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -62,13 +62,6 @@ export function ProductCard({ product, compact = false }: { product: Product; co
           </Link>
         </h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{product.short}</p>
-
-        <div className="mt-3 flex items-center gap-2 text-xs text-dim">
-          <Stars rating={product.rating} />
-          <span>
-            {product.rating.toFixed(1)} · {product.reviewCount}
-          </span>
-        </div>
 
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
           <div>

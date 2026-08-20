@@ -5,9 +5,9 @@ import Link from "next/link";
 import { categories } from "@/lib/categories";
 import type { Product } from "@/lib/products";
 import { ProductCard } from "@/components/store/ProductCard";
-import { cx, money } from "@/lib/format";
+import { money } from "@/lib/format";
 
-type Sort = "featured" | "newest" | "price-asc" | "price-desc" | "rating";
+type Sort = "featured" | "newest" | "price-asc" | "price-desc";
 
 function FilterBlock({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -48,7 +48,6 @@ const sortLabels: Record<Sort, string> = {
   newest: "Newest first",
   "price-asc": "Price: low to high",
   "price-desc": "Price: high to low",
-  rating: "Highest rated",
 };
 
 export function ShopBrowser({
@@ -67,7 +66,6 @@ export function ShopBrowser({
   const [selectedSubs, setSelectedSubs] = useState<string[]>([]);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [maxPrice, setMaxPrice] = useState<number>(0);
-  const [minRating, setMinRating] = useState(0);
   const [inStockOnly, setInStockOnly] = useState(false);
   const [onSaleOnly, setOnSaleOnly] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -105,7 +103,6 @@ export function ShopBrowser({
       if (selectedSubs.length && !selectedSubs.includes(p.subcategory)) return false;
       if (selectedBrands.length && !selectedBrands.includes(p.brand)) return false;
       if (p.price > priceCap) return false;
-      if (minRating && p.rating < minRating) return false;
       if (inStockOnly && p.stock <= 0) return false;
       if (onSaleOnly && !p.compareAt) return false;
       return true;
@@ -118,23 +115,16 @@ export function ShopBrowser({
         return out.sort((a, b) => a.price - b.price);
       case "price-desc":
         return out.sort((a, b) => b.price - a.price);
-      case "rating":
-        return out.sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount);
       default:
-        return out.sort(
-          (a, b) =>
-            Number(b.badges.includes("Bestseller")) - Number(a.badges.includes("Bestseller")) ||
-            b.reviewCount - a.reviewCount,
-        );
+        return out.sort((a, b) => a.name.localeCompare(b.name));
     }
-  }, [products, selectedCats, selectedSubs, selectedBrands, priceCap, minRating, inStockOnly, onSaleOnly, sort]);
+  }, [products, selectedCats, selectedSubs, selectedBrands, priceCap, inStockOnly, onSaleOnly, sort]);
 
   const activeCount =
     selectedCats.length +
     selectedSubs.length +
     selectedBrands.length +
     (maxPrice ? 1 : 0) +
-    (minRating ? 1 : 0) +
     (inStockOnly ? 1 : 0) +
     (onSaleOnly ? 1 : 0);
 
@@ -143,7 +133,6 @@ export function ShopBrowser({
     setSelectedSubs([]);
     setSelectedBrands([]);
     setMaxPrice(0);
-    setMinRating(0);
     setInStockOnly(false);
     setOnSaleOnly(false);
   };
@@ -204,26 +193,6 @@ export function ShopBrowser({
         <div className="mt-2 flex justify-between text-xs text-dim">
           <span>{money(1)}</span>
           <span className="font-medium text-cloud">Up to {money(priceCap)}</span>
-        </div>
-      </FilterBlock>
-
-      <FilterBlock title="Rating">
-        <div className="flex flex-wrap gap-2">
-          {[0, 4, 4.5].map((r) => (
-            <button
-              key={r}
-              type="button"
-              onClick={() => setMinRating(r)}
-              className={cx(
-                "rounded-full border px-3 py-1.5 text-xs transition-colors",
-                minRating === r
-                  ? "border-violet bg-violet/15 text-cloud"
-                  : "border-line text-muted hover:text-cloud",
-              )}
-            >
-              {r === 0 ? "Any" : `${r}★ and up`}
-            </button>
-          ))}
         </div>
       </FilterBlock>
 
@@ -319,7 +288,7 @@ export function ShopBrowser({
           <button
             type="button"
             aria-label="Close filters"
-            className="absolute inset-0 bg-ink/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-cloud/40 backdrop-blur-sm"
             onClick={() => setFiltersOpen(false)}
           />
           <div className="absolute inset-y-0 left-0 w-[88%] max-w-sm overflow-y-auto border-r border-line bg-surface p-6">
@@ -348,7 +317,7 @@ export function ShopBrowser({
               <button
                 type="button"
                 onClick={() => setFiltersOpen(false)}
-                className="flex-1 rounded-full bg-gradient-to-r from-violet to-cyan py-3 text-sm font-semibold text-ink"
+                className="flex-1 rounded-full bg-violet text-white py-3 text-sm font-semibold"
               >
                 Show {filtered.length}
               </button>

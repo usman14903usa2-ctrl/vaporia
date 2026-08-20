@@ -76,7 +76,7 @@ export function Header() {
               aria-expanded={megaOpen}
               className={cx(
                 "flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
-                megaOpen ? "bg-white/8 text-cloud" : "text-muted hover:text-cloud",
+                megaOpen ? "bg-black/[0.06] text-cloud" : "text-muted hover:text-cloud",
               )}
             >
               Categories
@@ -121,7 +121,7 @@ export function Header() {
           <div className="ml-auto flex items-center gap-1 md:ml-0">
             <Link
               href="/wishlist"
-              className="relative hidden h-10 w-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-white/8 hover:text-cloud sm:flex"
+              className="relative hidden h-10 w-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-black/[0.05] hover:text-cloud sm:flex"
               aria-label={`Wishlist, ${wishlist.length} items`}
             >
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -134,7 +134,7 @@ export function Header() {
 
             <Link
               href={account ? "/account" : "/login"}
-              className="hidden h-10 items-center gap-2 rounded-full px-3 text-sm text-muted transition-colors hover:bg-white/8 hover:text-cloud sm:flex"
+              className="hidden h-10 items-center gap-2 rounded-full px-3 text-sm text-muted transition-colors hover:bg-black/[0.05] hover:text-cloud sm:flex"
             >
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                 <circle cx="12" cy="8" r="3.6" />
@@ -154,7 +154,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="flex h-10 w-10 items-center justify-center rounded-full text-cloud transition-colors hover:bg-white/8 lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-cloud transition-colors hover:bg-black/[0.05] lg:hidden"
               aria-label="Open menu"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -199,7 +199,7 @@ export function Header() {
               </ul>
             </div>
           ))}
-          <div className="col-span-2 rounded-2xl border border-violet/25 bg-[linear-gradient(140deg,rgba(139,92,246,0.18),rgba(34,211,238,0.08))] p-6">
+          <div className="col-span-2 rounded-2xl border border-violet/25 bg-violet/[0.08] p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-soft">
               Not sure where to start?
             </p>
@@ -229,7 +229,7 @@ export function Header() {
           <button
             type="button"
             aria-label="Close menu"
-            className="absolute inset-0 bg-ink/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-cloud/40 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
           <div className="absolute inset-y-0 right-0 flex w-[88%] max-w-sm flex-col overflow-y-auto border-l border-line bg-surface">
@@ -294,7 +294,7 @@ export function Header() {
             <div className="border-t border-line p-5">
               <Link
                 href={account ? "/account" : "/login"}
-                className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet to-cyan px-5 py-3 text-sm font-semibold text-ink"
+                className="flex items-center justify-center gap-2 rounded-full bg-violet text-white px-5 py-3 text-sm font-semibold"
               >
                 {account ? "Your account" : "Sign in or create an account"}
               </Link>

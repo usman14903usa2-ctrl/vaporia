@@ -18,7 +18,7 @@ const nav = [
 export function AgencyMark({ tone = "navy" }: { tone?: "navy" | "paper" }) {
   return (
     <span className="flex items-center gap-2.5">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[linear-gradient(140deg,var(--color-flame),var(--color-indigo))]">
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-flame">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M4 17l6-6 4 4 6-8" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -71,7 +71,7 @@ export function AgencyHeader() {
             Our own store
           </span>
           <span>
-            This studio runs vapepuffs.co.uk — an independent vape retailer doing eight figures a year.
+            This studio runs vapepuffs.co.uk, an independent vape retailer in Manchester.
           </span>
           <span className="inline-flex items-center gap-1 font-semibold underline decoration-white/30 underline-offset-4 group-hover:decoration-white">
             Go to the shop
@@ -189,8 +189,7 @@ export function AgencyFooter() {
           <div>
             <AgencyMark tone="paper" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed">
-              We build eCommerce stores, and we run one ourselves. Everything we recommend has been
-              tested against our own P&amp;L before it reaches your roadmap.
+              We design and build eCommerce stores, and we run one ourselves.
             </p>
             <div className="mt-7 space-y-2 text-sm">
               <a href={`mailto:${agency.email}`} className="block break-all transition-colors hover:text-white">

@@ -26,10 +26,10 @@ export const posts: Post[] = [
     title: "The first two weeks: what actually goes wrong when you switch",
     category: "Switching",
     excerpt:
-      "Most people who go back to cigarettes do it inside fourteen days, and almost always for one of four reasons. Here they are, with what to do about each.",
-    author: "Hannah Doyle",
-    authorRole: "Head of Customer Experience",
-    initials: "HD",
+      "People who go back to cigarettes often do it inside the first fortnight, and usually for one of four reasons. Here they are, with what to do about each.",
+    author: "The VapePuffs team",
+    authorRole: "VapePuffs",
+    initials: "VP",
     date: "2026-08-04",
     readMinutes: 9,
     hue: 268,
@@ -37,8 +37,8 @@ export const posts: Post[] = [
     sections: [
       {
         paragraphs: [
-          "We have handled something in the order of forty thousand support conversations. A meaningful slice of them come from people in their first fortnight, and the pattern is remarkably consistent. Four problems account for the overwhelming majority of people who give up on vaping and go back to smoking, and none of the four is hard to fix — they are just rarely explained at the point of sale.",
-          "None of this is medical advice. It is a summary of what our team has watched happen, repeatedly, across three years.",
+          "A meaningful share of the questions we get come from people in their first fortnight, and the pattern is fairly consistent. Four problems account for most of the people we hear from who give up on vaping and go back to smoking, and none of the four is hard to fix — they are just rarely explained at the point of sale.",
+          "None of this is medical advice. It is a summary of what our team hears from customers, and of what tends to help.",
         ],
       },
       {
@@ -67,7 +67,7 @@ export const posts: Post[] = [
       {
         heading: "4. The flavour is a tobacco flavour",
         paragraphs: [
-          "It feels intuitive to pick tobacco, and it is very often a mistake. Vape tobacco flavours do not taste like a cigarette — they taste like an approximation of one, and the gap between the two is distracting in a way that a strawberry flavour simply is not. Several of our advisors switched successfully only after abandoning tobacco liquids entirely.",
+          "It feels intuitive to pick tobacco, and it is very often a mistake. Vape tobacco flavours do not taste like a cigarette — they taste like an approximation of one, and the gap between the two is distracting in a way that a strawberry flavour simply is not. Plenty of people only get on with vaping after abandoning tobacco liquids entirely.",
           "Buy three different flavours in your first order. Fruit, menthol, and one dessert. They are four pounds each. Finding the one you actually enjoy matters more than any hardware decision you will make.",
         ],
       },
@@ -91,9 +91,9 @@ export const posts: Post[] = [
     category: "Guides",
     excerpt:
       "Coil life is not luck. It is priming, wattage, and — more than anything else — how much sucralose is in your liquid.",
-    author: "Marcus Oyelaran",
-    authorRole: "Design Lead",
-    initials: "MO",
+    author: "The VapePuffs team",
+    authorRole: "VapePuffs",
+    initials: "VP",
     date: "2026-07-21",
     readMinutes: 7,
     hue: 32,
@@ -108,7 +108,7 @@ export const posts: Post[] = [
         heading: "Sweetener is the main culprit",
         paragraphs: [
           "Sucralose does not vapourise cleanly. It caramelises onto the coil, building a dark crust that insulates the wire from the cotton and progressively kills flavour. Heavily sweetened dessert and candy liquids will gum a mesh coil in three to five days no matter what else you do right.",
-          "This is not a defect in the liquid or the coil — it is chemistry. If you want a fortnight out of your coils, the single most effective change is moving to a less sweetened flavour. Our unsweetened fruit and menthol lines routinely run two to three weeks in the same hardware.",
+          "This is not a defect in the liquid or the coil — it is chemistry. If you want a fortnight out of your coils, the single most effective change is moving to a less sweetened flavour. Unsweetened fruit and menthol liquids generally last considerably longer in the same hardware.",
         ],
       },
       {
@@ -142,9 +142,9 @@ export const posts: Post[] = [
     category: "Science",
     excerpt:
       "The same molecule, buffered differently. What that actually changes, and which one belongs in your device.",
-    author: "Ines Karlsen",
-    authorRole: "Chief Operating Officer",
-    initials: "IK",
+    author: "The VapePuffs team",
+    authorRole: "VapePuffs",
+    initials: "VP",
     date: "2026-06-30",
     readMinutes: 6,
     hue: 152,
@@ -184,10 +184,10 @@ export const posts: Post[] = [
     title: "The real cost of disposables versus a refillable pod",
     category: "Guides",
     excerpt:
-      "We ran the numbers over twelve months at three usage levels. The gap is larger than most people expect.",
-    author: "Owen Bennett",
-    authorRole: "Marketing Director",
-    initials: "OB",
+      "A worked example using our own prices, so you can run it against your own habit.",
+    author: "The VapePuffs team",
+    authorRole: "VapePuffs",
+    initials: "VP",
     date: "2026-05-18",
     readMinutes: 5,
     hue: 200,
@@ -195,7 +195,7 @@ export const posts: Post[] = [
     sections: [
       {
         paragraphs: [
-          "Disposables are excellent at removing friction and terrible at cost per millilitre. Here is the arithmetic, using our own prices and assuming moderate use of about 3ml of liquid a day.",
+          "Disposables are excellent at removing friction and terrible at cost per millilitre. Here is the arithmetic, using our own prices and assuming moderate use of about 3ml of liquid a day. Your own numbers will differ.",
         ],
       },
       {
@@ -225,84 +225,49 @@ export const posts: Post[] = [
     ],
   },
   {
-    slug: "titan-200-long-term-review",
-    title: "Six months with the Titan 200: a long-term review",
-    category: "Reviews",
+    slug: "choosing-a-dual-battery-mod",
+    title: "Choosing a dual-battery mod: what actually matters",
+    category: "Guides",
     excerpt:
-      "We put four Titan 200 units through a six-month test — daily use, deliberate abuse, and a drop test we did not plan.",
-    author: "Dev Sharma",
-    authorRole: "Operations Manager",
-    initials: "DS",
+      "Wattage numbers on the box tell you very little. These are the things worth checking, and the parts that tend to give out first.",
+    author: "The VapePuffs team",
+    authorRole: "VapePuffs",
+    initials: "VP",
     date: "2026-04-09",
-    readMinutes: 8,
+    readMinutes: 6,
     hue: 20,
     featured: false,
     sections: [
       {
         paragraphs: [
-          "Launch reviews tell you how a device feels in week one, which is the week it is least likely to disappoint. We keep four units of anything we stock heavily and use them for six months before writing anything down.",
+          "Every regulated mod on the market advertises a maximum wattage, and almost nobody runs one at its maximum. The number on the box is close to the least useful spec on the page. Here is what we would look at instead.",
         ],
       },
       {
-        heading: "Output stability",
+        heading: "Output stability, not peak output",
         paragraphs: [
-          "Set to 70W, all four units held between 68.4W and 70.2W across a full cell discharge — that is genuinely good, and better than the two competing mods we tested alongside it, both of which sagged below 62W once the cells dropped under 3.6V.",
+          "What matters is whether the board holds your set wattage as the cells discharge. A mod that delivers 70W at 4.2V and 60W at 3.6V will feel like it is getting weaker through the day, and you will keep nudging the wattage up to compensate. Reviews that measure output across a full discharge are worth more than any spec sheet.",
         ],
       },
       {
-        heading: "What wore out",
+        heading: "The parts that wear out",
         list: [
-          "The battery door magnets weakened noticeably on two of four units by month five. Still functional, just less confident.",
-          "The leather inlay on one unit lifted at a corner after repeated pocket carry.",
-          "The 510 spring stayed firm on all four, which is the failure we were most expecting.",
-          "Screen brightness and colour were unchanged.",
+          "Battery door magnets, which weaken with repeated opening and eventually stop holding confidently.",
+          "The 510 spring, which loses tension and causes intermittent contact with heavier tanks.",
+          "Any leather or vinyl inlay, which lifts at the corners with pocket carry.",
+          "The USB-C port, if you charge in the device rather than in an external charger.",
         ],
-      },
-      {
-        heading: "The drop test we did not plan",
         paragraphs: [
-          "One unit went off a warehouse mezzanine onto concrete from about two and a half metres. The battery door popped, both cells ejected, and the mod fired normally once reassembled with a cosmetic dent in one corner. That is a better outcome than we expected and consistent with the IP54 rating being more than a sticker.",
+          "None of these are dealbreakers, but they are the failure points to ask about when someone tells you a mod has lasted them two years.",
         ],
-        callout: "Verdict after six months: still the mod we recommend at this price. 4.9 stands.",
       },
-    ],
-  },
-  {
-    slug: "how-we-verify-puff-counts",
-    title: "How we verify puff counts (and why ours are lower)",
-    category: "Company",
-    excerpt:
-      "Our published numbers are often below the manufacturer's. Here is the machine, the method and the reason.",
-    author: "Ines Karlsen",
-    authorRole: "Chief Operating Officer",
-    initials: "IK",
-    date: "2026-03-02",
-    readMinutes: 6,
-    hue: 300,
-    featured: false,
-    sections: [
       {
+        heading: "Cells matter more than the mod",
         paragraphs: [
-          "If you compare our product pages against the boxes those products come in, you will sometimes find our number is lower. That is deliberate and it costs us sales, so it is worth explaining.",
-        ],
-      },
-      {
-        heading: "The method",
-        list: [
-          "Three units per SKU, drawn at random from received stock rather than supplied by the manufacturer.",
-          "A puff machine set to a three-second draw at 55ml per puff, which is the common industry test condition.",
-          "Puffs counted until either the device cuts out or flavour drops below a threshold on a blind panel assessment.",
-          "We take the lowest of the three results and round down to the nearest 500.",
-        ],
-      },
-      {
-        heading: "Why the numbers differ",
-        paragraphs: [
-          "Manufacturer figures are usually derived from liquid volume divided by an assumed consumption per puff, which produces a theoretical maximum rather than a lived experience. It is not necessarily dishonest — it is just measuring something other than what you care about.",
-          "Our figure answers a narrower question: how many usable puffs did three real units off our own shelf actually deliver. Where those two numbers disagree, we publish ours and note the manufacturer's claim alongside it.",
+          "A good board with tired cells performs worse than a mediocre board with fresh ones. Buy authentic cells from a reputable source, keep them in a case, replace them when the internal resistance climbs, and never mix cells of different ages in a dual-battery device.",
         ],
         callout:
-          "Every verification result, including the ones where the manufacturer's claim held up, is available on request.",
+          "If you take one thing from this: charge in an external charger with per-cell diagnostics rather than through the mod.",
       },
     ],
   },

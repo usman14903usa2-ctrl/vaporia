@@ -90,8 +90,8 @@ export const faqGroups: FaqGroup[] = [
         a: "That is exactly what shortfills are for. A 50ml shortfill in a 60ml bottle plus one 18mg nic shot gives you 60ml at 3mg. A 100ml shortfill in a 120ml bottle plus two shots gives 120ml at 3mg. Add the shot, cap it, and shake hard for thirty seconds — VG is viscous and will not combine on its own.",
       },
       {
-        q: "Are your puff counts real?",
-        a: "They are measured on a puff machine at a three-second draw, which is the industry test standard, and we round down. Your real-world number will vary with draw length and how hard you pull. We would rather publish a number you beat than one you miss.",
+        q: "How reliable are the puff counts?",
+        a: "Puff counts on this site are the manufacturer's own figure, and they are a theoretical maximum rather than a promise. Your real-world number will be lower and will vary with draw length and how hard you pull. Treat them as a rough guide to relative capacity, not a guarantee.",
       },
     ],
   },

@@ -28,14 +28,14 @@ export function Accordion({
                 aria-expanded={isOpen}
                 className={cx(
                   "flex w-full items-start gap-4 px-6 py-5 text-left transition-colors sm:px-8",
-                  light ? "hover:bg-paper" : "hover:bg-white/[0.03]",
+                  light ? "hover:bg-paper" : "hover:bg-black/[0.03]",
                 )}
               >
                 <span
                   className={cx(
                     "flex-1 font-medium",
                     light ? "text-navy" : "text-cloud",
-                    isOpen && !light && "text-gradient",
+                    isOpen && !light && "text-violet-soft",
                   )}
                 >
                   {item.q}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { agencyProcess, caseStudies, getService, services } from "@/lib/agency";
+import { agencyProcess, getService, services } from "@/lib/agency";
 import {
   AButton,
   ACard,
@@ -9,7 +9,6 @@ import {
   AHeading,
   ASection,
   AServiceIcon,
-  CaseArt,
 } from "@/components/agency/Ui";
 
 export function generateStaticParams() {
@@ -32,7 +31,6 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
   const service = getService(slug);
   if (!service) notFound();
 
-  const related = caseStudies.filter((c) => c.services.includes(service.title)).slice(0, 2);
   const others = services.filter((s) => s.slug !== service.slug);
 
   return (
@@ -126,33 +124,6 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
         </div>
       </ASection>
 
-      {related.length ? (
-        <ASection>
-          <AHeading
-            eyebrow="Proof"
-            title={`Where we have done this before`}
-            action={<AButton href="/services/work" variant="outline">All case studies</AButton>}
-          />
-          <div className="grid gap-6 md:grid-cols-2">
-            {related.map((study) => (
-              <Link
-                key={study.slug}
-                href={`/services/work/${study.slug}`}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-slate-line bg-paper-2 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_30px_70px_-35px_rgba(11,16,32,0.4)]"
-              >
-                <CaseArt hue={study.hue} className="aspect-16/9 w-full" />
-                <div className="p-7">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-flame">
-                    {study.client}
-                  </p>
-                  <h3 className="mt-2.5 font-display text-lg font-semibold text-navy">{study.headline}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-text">{study.summary}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </ASection>
-      ) : null}
 
       <ASection tone="white">
         <AHeading title="Our other services" />

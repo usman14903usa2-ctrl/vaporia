@@ -61,14 +61,14 @@ export function AgeGate() {
                 <button
                   type="button"
                   onClick={confirmAge}
-                  className="flex-1 rounded-full bg-gradient-to-r from-violet to-cyan px-6 py-3.5 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
+                  className="flex-1 rounded-full bg-violet text-white px-6 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
                 >
                   Yes, I am {site.minimumAge} or over
                 </button>
                 <button
                   type="button"
                   onClick={() => setRefused(true)}
-                  className="flex-1 rounded-full border border-line px-6 py-3.5 text-sm font-semibold text-cloud transition-colors hover:bg-white/5"
+                  className="flex-1 rounded-full border border-line px-6 py-3.5 text-sm font-semibold text-cloud transition-colors hover:bg-black/[0.04]"
                 >
                   No, I am under {site.minimumAge}
                 </button>

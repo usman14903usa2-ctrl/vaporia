@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPost, posts } from "@/lib/blog";
-import { bestsellers } from "@/lib/products";
+import { featured } from "@/lib/products";
 import { ProductArt } from "@/components/ui/ProductArt";
 import { ProductCard } from "@/components/store/ProductCard";
 import { Avatar, Badge, Breadcrumbs, Section, SectionHeading } from "@/components/ui/Primitives";
@@ -102,7 +102,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
       <Section className="border-t border-line bg-surface/30">
         <SectionHeading
-          title="Products mentioned in this kind of guide"
+          title="From the shop"
           action={
             <Link
               href="/shop"
@@ -113,7 +113,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           }
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {bestsellers.slice(0, 4).map((p) => (
+          {featured.slice(0, 4).map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>

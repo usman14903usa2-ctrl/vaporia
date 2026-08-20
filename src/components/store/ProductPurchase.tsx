@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useStore } from "@/context/StoreProvider";
 import { ProductArt } from "@/components/ui/ProductArt";
-import { Badge, Stars } from "@/components/ui/Primitives";
+import { Badge } from "@/components/ui/Primitives";
 import { cx, money } from "@/lib/format";
 import { site } from "@/lib/site";
 import type { Product } from "@/lib/products";
@@ -75,14 +75,6 @@ export function ProductPurchase({ product }: { product: Product }) {
       </h1>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-        <span className="flex items-center gap-2">
-          <Stars rating={product.rating} size={15} />
-          <span className="text-cloud">{product.rating.toFixed(1)}</span>
-        </span>
-        <a href="#reviews" className="text-muted underline decoration-line underline-offset-4 hover:text-cloud">
-          {product.reviewCount} reviews
-        </a>
-        <span className="text-dim">·</span>
         <span className={product.stock > 20 ? "text-mint" : "text-amber"}>
           {product.stock > 20 ? "In stock" : `Only ${product.stock} left`}
         </span>
@@ -131,7 +123,7 @@ export function ProductPurchase({ product }: { product: Product }) {
             Purchase type
           </legend>
           <div className="mt-2 space-y-2">
-            <label className="flex cursor-pointer items-start gap-3 rounded-xl p-2 text-sm transition-colors hover:bg-white/[0.03]">
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl p-2 text-sm transition-colors hover:bg-black/[0.03]">
               <input
                 type="radio"
                 name="purchase-type"
@@ -144,7 +136,7 @@ export function ProductPurchase({ product }: { product: Product }) {
                 <span className="block text-xs text-dim">{money(product.price)} · no commitment</span>
               </span>
             </label>
-            <label className="flex cursor-pointer items-start gap-3 rounded-xl p-2 text-sm transition-colors hover:bg-white/[0.03]">
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl p-2 text-sm transition-colors hover:bg-black/[0.03]">
               <input
                 type="radio"
                 name="purchase-type"
@@ -197,7 +189,7 @@ export function ProductPurchase({ product }: { product: Product }) {
               subscribe ? { ...selected, Delivery: "Subscription, every 4 weeks" } : selected,
             )
           }
-          className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-violet to-cyan px-8 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
+          className="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-violet text-white px-8 text-sm font-semibold transition-transform hover:-translate-y-0.5"
         >
           Add to basket — {money(unitPrice * qty)}
         </button>

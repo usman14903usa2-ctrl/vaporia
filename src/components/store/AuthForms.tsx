@@ -107,7 +107,7 @@ export function LoginForm() {
 
       <button
         type="submit"
-        className="mt-7 w-full rounded-full bg-gradient-to-r from-violet to-cyan px-6 py-3.5 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
+        className="mt-7 w-full rounded-full bg-violet text-white px-6 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
       >
         Sign in
       </button>
@@ -204,7 +204,7 @@ export function SignupForm() {
                           : strength === 2
                             ? "bg-amber"
                             : "bg-mint"
-                        : "bg-white/10",
+                        : "bg-black/[0.08]",
                     )}
                   />
                 ))}
@@ -257,7 +257,7 @@ export function SignupForm() {
 
       <button
         type="submit"
-        className="mt-7 w-full rounded-full bg-gradient-to-r from-violet to-cyan px-6 py-3.5 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5"
+        className="mt-7 w-full rounded-full bg-violet text-white px-6 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5"
       >
         Create account
       </button>

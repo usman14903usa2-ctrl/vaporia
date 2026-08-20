@@ -43,7 +43,7 @@ export function NewsletterForm({ variant = "footer" }: { variant?: "footer" | "p
         />
         <button
           type="submit"
-          className="shrink-0 rounded-full bg-cloud px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white"
+          className="shrink-0 rounded-full bg-cloud px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-cloud/85"
         >
           Join
         </button>

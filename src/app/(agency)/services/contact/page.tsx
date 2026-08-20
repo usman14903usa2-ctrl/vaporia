@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { agency, agencyTeam } from "@/lib/agency";
+import { agency } from "@/lib/agency";
 import { EnquiryForm } from "@/components/agency/EnquiryForm";
-import { AAvatar, AButton, ACard, AHero, AHeading, ASection } from "@/components/agency/Ui";
+import { AButton, ACard, AHero, AHeading, ASection } from "@/components/agency/Ui";
 
 export const metadata: Metadata = {
   title: "Get in touch",
   description:
-    "Start a project with VapePuffs Commerce Studio. A partner replies within one working day, and about a third of first calls end with us saying you do not need us yet.",
+    "Start a project with VapePuffs Commerce Studio. Tell us what is not working and we will tell you whether we can help.",
 };
 
 const expectations = [
   {
-    t: "A partner replies within a working day",
-    d: "Personally, from one of the four people whose faces are on this page. Not an account manager, not an automated sequence.",
+    t: "A person replies within a working day",
+    d: "From whoever would actually work on the project. Not an account manager, not an automated sequence.",
   },
   {
     t: "A thirty-minute call, no deck",
@@ -21,11 +21,11 @@ const expectations = [
   },
   {
     t: "An honest answer about fit",
-    d: "About a third of first calls end with us saying you do not need an agency yet, or that we are the wrong one. We would rather be the studio you come back to.",
+    d: "Some first calls end with us saying you do not need an agency yet, or that we are the wrong one. We would rather be the studio you come back to.",
   },
   {
     t: "A written proposal, if it fits",
-    d: "Fixed scope, fixed price, phase by phase, within a week of the call. Plus two client references you can talk to without us in the room.",
+    d: "Fixed scope, fixed price, phase by phase, within a week of the call. Plus client references you can talk to without us in the room.",
   },
 ];
 
@@ -80,30 +80,22 @@ export default function AgencyContactPage() {
 
             <ACard className="p-7">
               <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-text">
-                Who will reply
+                What to include
               </h2>
-              <ul className="mt-5 space-y-4">
-                {agencyTeam.map((m) => (
-                  <li key={m.name} className="flex items-center gap-3.5">
-                    <AAvatar initials={m.initials} hue={m.hue} size={38} />
-                    <div>
-                      <p className="text-sm font-medium text-navy">{m.name}</p>
-                      <p className="text-xs text-slate-text">{m.role}</p>
-                    </div>
-                  </li>
-                ))}
+              <ul className="mt-4 space-y-2.5 text-sm text-slate-text">
+                <li>Your current store URL, if you have one.</li>
+                <li>What is not working, in your own words.</li>
+                <li>Any budget or timing constraint we should know about.</li>
+                <li>Anything you have already tried.</li>
               </ul>
             </ACard>
 
             <ACard className="bg-navy p-7 text-white">
               <h2 className="font-display text-lg font-semibold">Current availability</h2>
               <p className="mt-3 text-sm leading-relaxed text-white/70">
-                We run one to two projects at a time. Diagnostics usually start within two to three
-                weeks; build engagements are currently going out six to ten weeks. If you need
-                something faster, say so — we occasionally have a gap.
-              </p>
-              <p className="mt-4 text-sm font-semibold text-flame">
-                Two build slots open for Q4 2026.
+                We run a small number of projects at a time, so availability changes. Tell us your
+                timing in the form and we will come back with honest dates rather than an optimistic
+                one.
               </p>
             </ACard>
 
@@ -128,10 +120,10 @@ export default function AgencyContactPage() {
         />
         <div className="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">
           <div className="rounded-3xl border border-white/12 bg-white/[0.04] p-7">
-            <h3 className="font-display text-base font-semibold text-white">Read the case studies</h3>
+            <h3 className="font-display text-base font-semibold text-white">See our work</h3>
             <p className="mt-3 text-sm leading-relaxed text-white/65">
-              Six of them, with the approach written out step by step. Several clients have read those
-              and executed the ideas themselves.
+  How we approach the work, and why there are no invented metrics on this
+              site.
             </p>
             <AButton href="/services/work" variant="light" className="mt-6">
               Our work

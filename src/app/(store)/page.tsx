@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { categories } from "@/lib/categories";
-import { bestsellers, newArrivals, onSale, products, categoryProductCount } from "@/lib/products";
+import { featured, newArrivals, onSale, products, categoryProductCount } from "@/lib/products";
 import { trustPoints, site } from "@/lib/site";
 import { topFaqs } from "@/lib/faq";
-import { storeTestimonials } from "@/lib/reviews";
 import { posts } from "@/lib/blog";
 import { ProductCard } from "@/components/store/ProductCard";
 import { ProductArt } from "@/components/ui/ProductArt";
@@ -17,7 +16,6 @@ import {
   Eyebrow,
   Section,
   SectionHeading,
-  Stars,
 } from "@/components/ui/Primitives";
 import { money, shortDate } from "@/lib/format";
 
@@ -36,14 +34,6 @@ export default function HomePage() {
     <>
       {/* ---------------------------------------------------------------- hero */}
       <section className="relative overflow-hidden">
-        <div
-          className="pointer-events-none absolute -left-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-violet/20 blur-[120px]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -right-32 top-32 h-[30rem] w-[30rem] rounded-full bg-cyan/15 blur-[120px]"
-          aria-hidden="true"
-        />
         <div className="container-x relative grid items-center gap-14 py-16 lg:grid-cols-[1.05fr_1fr] lg:py-24">
           <div className="animate-rise">
             <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs text-muted">
@@ -53,12 +43,12 @@ export default function HomePage() {
             <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-tight text-cloud sm:text-5xl lg:text-6xl">
               Vape gear,
               <br />
-              <span className="text-gradient">chosen properly.</span>
+              <span className="text-violet-soft">chosen properly.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              Four hundred liquids, sixty devices, and a buying team that rejects roughly a third of what
-              it tests. Every bottle is batch-coded to its own lab report and every puff count on this
-              site was measured by us, not copied off a box.
+Devices, disposables, e-liquids, coils and accessories, shipped from our own
+              unit in Manchester. If you are not sure what you need, our advisors will talk it through
+              with you before you buy.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button href="/shop" size="lg">
@@ -72,26 +62,18 @@ export default function HomePage() {
               </Button>
             </div>
 
-            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-line pt-8">
-              {[
-                { v: "412", l: "Liquids in stock" },
-                { v: "4.8★", l: "From 9,400 reviews" },
-                { v: "31,000+", l: "Switchers supported" },
-              ].map((s) => (
-                <div key={s.l}>
-                  <dt className="sr-only">{s.l}</dt>
-                  <dd>
-                    <span className="block font-display text-2xl font-semibold text-cloud">{s.v}</span>
-                    <span className="mt-1 block text-xs text-dim">{s.l}</span>
-                  </dd>
-                </div>
+            <ul className="mt-12 grid max-w-lg gap-3 border-t border-line pt-8 sm:grid-cols-3">
+              {["Same-day dispatch", "UK delivery", "Advice before you buy"].map((s) => (
+                <li key={s} className="text-sm text-muted">
+                  {s}
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
 
           <div className="relative">
             <div className="relative mx-auto max-w-md">
-              <div className="animate-float overflow-hidden rounded-4xl border border-line shadow-[0_50px_120px_-40px_rgba(139,92,246,0.6)]">
+              <div className="animate-float overflow-hidden rounded-4xl border border-line shadow-[0_40px_90px_-45px_rgba(124,58,237,0.35)]">
                 <ProductArt hue={hero.hue} icon={hero.icon} className="aspect-4/5 w-full" label={hero.name} />
               </div>
               <Link
@@ -100,12 +82,9 @@ export default function HomePage() {
               >
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-dim">Most bought this month</p>
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-dim">In the shop</p>
                     <p className="mt-1 font-display text-sm font-semibold text-cloud">{hero.name}</p>
-                    <div className="mt-1.5 flex items-center gap-2 text-xs text-dim">
-                      <Stars rating={hero.rating} size={12} />
-                      {hero.reviewCount} reviews
-                    </div>
+                    <p className="mt-1.5 text-xs text-dim">{hero.short}</p>
                   </div>
                   <span className="font-display text-lg font-semibold text-cloud">{money(hero.price)}</span>
                 </div>
@@ -183,20 +162,20 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* ------------------------------------------------------- bestsellers */}
+      {/* ---------------------------------------------------------- featured */}
       <Section className="border-t border-line bg-surface/30">
         <SectionHeading
-          eyebrow="Bestsellers"
-          title="What our customers reorder"
-          lead="Ranked by repeat purchase rate rather than by margin — which is why two of the cheapest things we sell are near the top."
+          eyebrow="Featured"
+          title="A place to start"
+          lead="A cross-section of the range — a pod system, a disposable, a liquid, a mod and the consumables that go with them."
           action={
-            <Button href="/shop?sort=rating" variant="outline">
-              See top rated
+            <Button href="/shop" variant="outline">
+              Shop everything
             </Button>
           }
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {bestsellers.slice(0, 8).map((p) => (
+          {featured.slice(0, 8).map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
@@ -204,15 +183,15 @@ export default function HomePage() {
 
       {/* ------------------------------------------------------------ switch */}
       <Section>
-        <div className="grid gap-10 rounded-4xl border border-line bg-[linear-gradient(150deg,rgba(139,92,246,0.14),rgba(34,211,238,0.05)_45%,transparent)] p-8 lg:grid-cols-2 lg:p-14">
+        <div className="grid gap-10 rounded-4xl border border-line bg-violet/[0.06] p-8 lg:grid-cols-2 lg:p-14">
           <div>
             <Eyebrow tone="mint">Switching from cigarettes</Eyebrow>
             <h2 className="font-display text-3xl font-semibold tracking-tight text-cloud sm:text-4xl">
               Most people who go back do it in the first fortnight.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted">
-              Almost always for one of four reasons, and none of them is about willpower. Our advisors
-              have had forty thousand of these conversations. We wrote down what we learned.
+Usually for one of four reasons, and none of them is about willpower. Our
+              advisors have these conversations every day, so we wrote down what tends to help.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="/blog/first-two-weeks-switching">Read the guide</Button>
@@ -250,16 +229,10 @@ export default function HomePage() {
             </span>
           </div>
           <div>
-            <Eyebrow tone="rose">Deal of the week</Eyebrow>
+            <Eyebrow tone="rose">Reduced</Eyebrow>
             <h2 className="font-display text-3xl font-semibold tracking-tight text-cloud sm:text-4xl">
               {featuredDeal.name}
             </h2>
-            <div className="mt-4 flex items-center gap-3 text-sm text-muted">
-              <Stars rating={featuredDeal.rating} />
-              <span>
-                {featuredDeal.rating} from {featuredDeal.reviewCount} reviews
-              </span>
-            </div>
             <p className="mt-5 text-base leading-relaxed text-muted">{featuredDeal.description}</p>
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
               {featuredDeal.features.slice(0, 4).map((f) => (
@@ -279,7 +252,7 @@ export default function HomePage() {
               </Button>
             </div>
             <p className="mt-4 text-sm text-amber">
-              {featuredDeal.stock} left at this price · ends Sunday 23:59
+              {featuredDeal.stock} in stock at this price.
             </p>
           </div>
         </div>
@@ -303,28 +276,47 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* ------------------------------------------------------ testimonials */}
+      {/* ----------------------------------------------------------- support */}
       <Section className="border-t border-line bg-surface/30">
         <SectionHeading
-          eyebrow="Customer reviews"
-          title="4.8 from 9,400 verified reviews"
-          lead="We publish the three-star ones too. They are usually the most useful."
+          eyebrow="Before you buy"
+          title="Ask us first — that is what we are here for"
+          lead="Getting the strength, the draw and the coil right matters more than which brand you pick. Our advisors will go through it with you."
           align="center"
         />
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {storeTestimonials.map((t, i) => (
-            <Card key={t.author} className="flex flex-col p-6" hover>
-              <Stars rating={5} />
-              <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-muted">
-                “{t.quote}”
-              </blockquote>
-              <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
-                <Avatar initials={t.initials} hue={230 + i * 30} size={38} />
-                <div>
-                  <div className="text-sm font-medium text-cloud">{t.author}</div>
-                  <div className="text-xs text-dim">{t.role}</div>
-                </div>
-              </figcaption>
+        <div className="grid gap-5 md:grid-cols-3">
+          {[
+            {
+              t: "Phone and email",
+              d: "Open 09:00 – 18:00, Monday to Friday. A person answers, and there is no call quota to rush you.",
+              href: "/contact",
+              cta: "Contact us",
+            },
+            {
+              t: "The guided finder",
+              d: "Four questions about how much you smoke, the draw you want and your budget, then a recommendation.",
+              href: "/finder",
+              cta: "Open the finder",
+            },
+            {
+              t: "Come in and try it",
+              d: "Our Manchester shop has working demo units and a flavour bar, so you can decide before you commit.",
+              href: "/stores",
+              cta: "Visit the shop",
+            },
+          ].map((c) => (
+            <Card key={c.t} className="flex flex-col p-7" hover>
+              <h3 className="font-display text-lg font-semibold text-cloud">{c.t}</h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{c.d}</p>
+              <Link
+                href={c.href}
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-soft hover:underline"
+              >
+                {c.cta}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </Link>
             </Card>
           ))}
         </div>
@@ -399,19 +391,17 @@ export default function HomePage() {
 
       {/* ------------------------------------------------------ agency promo */}
       <Section>
-        <div className="relative overflow-hidden rounded-4xl border border-line bg-[linear-gradient(120deg,#160f2e,#0b1f2a_55%,#0a1a16)] p-8 sm:p-14">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-cyan/20 blur-3xl" aria-hidden="true" />
-          <div className="relative grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+        <div className="rounded-4xl border border-line bg-surface p-8 sm:p-14">
+          <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center">
             <div>
               <Eyebrow tone="cyan">VapePuffs Commerce Studio</Eyebrow>
               <h2 className="font-display text-3xl font-semibold tracking-tight text-cloud sm:text-4xl">
-                Like this store? We will build you one.
+                Like this store? We can build you one.
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted">
-                The site you are on is our own — designed, built and run in-house. We sell that same
-                capability to other brands: storefront builds, replatforms that do not lose SEO, and
-                conversion programmes with statistics you can defend. Sixty-two storefronts shipped
-                since 2019.
+                The site you are on was designed, built and is run in-house. We offer that same
+                capability to other brands: storefront builds, replatforming, conversion work and
+                retention programmes.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="/services" size="lg">
@@ -422,22 +412,18 @@ export default function HomePage() {
                 </Button>
               </div>
             </div>
-            <dl className="grid grid-cols-2 gap-4">
+            <ul className="grid gap-3">
               {[
-                { v: "£94m", l: "Client GMV in 2025" },
-                { v: "38%", l: "Median conversion lift" },
-                { v: "11 wks", l: "Kickoff to launch" },
-                { v: "62", l: "Storefronts shipped" },
+                "Storefront design and build",
+                "Replatforming and migration",
+                "Conversion and analytics",
+                "Retention and lifecycle",
               ].map((s) => (
-                <div key={s.l} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                  <dt className="sr-only">{s.l}</dt>
-                  <dd>
-                    <span className="block font-display text-2xl font-semibold text-gradient">{s.v}</span>
-                    <span className="mt-1 block text-xs text-muted">{s.l}</span>
-                  </dd>
-                </div>
+                <li key={s} className="rounded-2xl border border-line bg-ink px-5 py-4 text-sm text-cloud">
+                  {s}
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
         </div>
       </Section>

@@ -177,7 +177,7 @@ export function CheckoutFlow() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
               href="/account"
-              className="rounded-full bg-gradient-to-r from-violet to-cyan px-6 py-3 text-sm font-semibold text-ink"
+              className="rounded-full bg-violet text-white px-6 py-3 text-sm font-semibold"
             >
               View your orders
             </Link>
@@ -199,7 +199,7 @@ export function CheckoutFlow() {
         </p>
         <Link
           href="/shop"
-          className="mt-7 inline-block rounded-full bg-gradient-to-r from-violet to-cyan px-6 py-3 text-sm font-semibold text-ink"
+          className="mt-7 inline-block rounded-full bg-violet text-white px-6 py-3 text-sm font-semibold"
         >
           Browse the shop
         </Link>
@@ -219,7 +219,7 @@ export function CheckoutFlow() {
                   i < step
                     ? "bg-mint text-ink"
                     : i === step
-                      ? "bg-gradient-to-r from-violet to-cyan text-ink"
+                      ? "bg-violet text-white"
                       : "border border-line text-dim",
                 )}
               >
@@ -409,14 +409,14 @@ export function CheckoutFlow() {
               <button
                 type="button"
                 onClick={() => setStep(step - 1)}
-                className="rounded-full border border-line px-6 py-3 text-sm font-semibold text-cloud hover:bg-white/5"
+                className="rounded-full border border-line px-6 py-3 text-sm font-semibold text-cloud hover:bg-black/[0.04]"
               >
                 Back
               </button>
             ) : (
               <Link
                 href="/cart"
-                className="rounded-full border border-line px-6 py-3 text-sm font-semibold text-cloud hover:bg-white/5"
+                className="rounded-full border border-line px-6 py-3 text-sm font-semibold text-cloud hover:bg-black/[0.04]"
               >
                 Back to basket
               </Link>
@@ -424,7 +424,7 @@ export function CheckoutFlow() {
             <button
               type="button"
               onClick={next}
-              className="flex-1 rounded-full bg-gradient-to-r from-violet to-cyan px-6 py-3 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5 sm:flex-none sm:px-10"
+              className="flex-1 rounded-full bg-violet text-white px-6 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 sm:flex-none sm:px-10"
             >
               {step === steps.length - 1 ? `Place order — ${money(payable)}` : "Continue"}
             </button>

@@ -3,13 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, products, relatedProducts } from "@/lib/products";
 import { getCategory, getSubcategory } from "@/lib/categories";
-import { reviewsFor, ratingBreakdown } from "@/lib/reviews";
 import { faqGroups } from "@/lib/faq";
 import { ProductGallery, ProductPurchase } from "@/components/store/ProductPurchase";
 import { ProductCard } from "@/components/store/ProductCard";
 import { Accordion } from "@/components/ui/Accordion";
-import { Avatar, Badge, Breadcrumbs, Section, SectionHeading, Stars } from "@/components/ui/Primitives";
-import { money, shortDate } from "@/lib/format";
+import { Breadcrumbs, Section, SectionHeading } from "@/components/ui/Primitives";
+import { money } from "@/lib/format";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -37,8 +36,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   const cat = getCategory(product.category);
   const sub = getSubcategory(product.category, product.subcategory);
-  const reviews = reviewsFor(product.slug, 5);
-  const breakdown = ratingBreakdown(product.rating, product.reviewCount);
   const related = relatedProducts(product, 4);
   const usageFaqs = faqGroups.find((g) => g.slug === "products-usage")!.items.slice(0, 4);
 
@@ -53,11 +50,6 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       price: product.price.toFixed(2),
       priceCurrency: "GBP",
       availability: product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: product.rating,
-      reviewCount: product.reviewCount,
     },
   };
 
@@ -181,70 +173,21 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       {/* ----------------------------------------------------------- reviews */}
       <Section id="reviews">
-        <SectionHeading
-          eyebrow="Verified reviews"
-          title={`${product.rating.toFixed(1)} out of 5, from ${product.reviewCount} reviews`}
-          lead="Only customers who bought the product from us can leave a review, and we never remove one for being negative."
-        />
-
-        <div className="grid gap-10 lg:grid-cols-[20rem_1fr]">
-          <div className="rounded-3xl border border-line bg-surface p-6">
-            <div className="flex items-baseline gap-3">
-              <span className="font-display text-5xl font-semibold text-cloud">
-                {product.rating.toFixed(1)}
-              </span>
-              <div>
-                <Stars rating={product.rating} size={16} />
-                <p className="mt-1 text-xs text-dim">{product.reviewCount} reviews</p>
-              </div>
-            </div>
-            <ul className="mt-6 space-y-2.5">
-              {breakdown.map((row) => (
-                <li key={row.stars} className="flex items-center gap-3 text-xs text-dim">
-                  <span className="w-8 shrink-0">{row.stars}★</span>
-                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/8">
-                    <span
-                      className="block h-full rounded-full bg-amber"
-                      style={{ width: `${(row.count / product.reviewCount) * 100}%` }}
-                    />
-                  </span>
-                  <span className="w-10 text-right tabular-nums">{row.count}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 border-t border-line pt-5 text-xs leading-relaxed text-dim">
-              Reviews are collected by email fourteen days after delivery, which is long enough for a
-              first impression to become an opinion.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            {reviews.map((r, i) => (
-              <article key={`${r.author}-${i}`} className="rounded-3xl border border-line bg-surface p-6">
-                <div className="flex flex-wrap items-center gap-4">
-                  <Avatar initials={r.initials} hue={product.hue + i * 40} size={40} />
-                  <div className="flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-medium text-cloud">{r.author}</span>
-                      {r.verified ? <Badge>Verified purchase</Badge> : null}
-                    </div>
-                    <p className="mt-0.5 text-xs text-dim">
-                      {r.location} · {shortDate(r.date)}
-                    </p>
-                  </div>
-                  <Stars rating={r.rating} />
-                </div>
-                <h3 className="mt-4 font-display text-base font-semibold text-cloud">{r.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{r.body}</p>
-              </article>
-            ))}
-            <p className="pt-2 text-sm text-dim">
-              Showing 5 of {product.reviewCount}.{" "}
-              <Link href="/contact" className="text-violet-soft hover:underline">
-                Bought this? Leave a review.
-              </Link>
-            </p>
-          </div>
+        <SectionHeading title="Reviews" />
+        <div className="rounded-3xl border border-line bg-surface p-10 text-center">
+          <p className="font-display text-lg font-semibold text-cloud">
+            No reviews for this product yet
+          </p>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
+            Reviews will appear here once customers who bought this product have left them. If you
+            have used it, we would like to hear what you thought.
+          </p>
+          <Link
+            href="/contact"
+            className="mt-6 inline-block rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-cloud transition-colors hover:border-violet/60"
+          >
+            Leave a review
+          </Link>
         </div>
       </Section>
 

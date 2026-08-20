@@ -32,7 +32,7 @@ export function AccountView() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/login"
-            className="rounded-full bg-gradient-to-r from-violet to-cyan px-6 py-3 text-sm font-semibold text-ink"
+            className="rounded-full bg-violet text-white px-6 py-3 text-sm font-semibold"
           >
             Sign in
           </Link>
@@ -87,7 +87,7 @@ export function AccountView() {
               onClick={() => setTab(t)}
               className={cx(
                 "w-full rounded-2xl px-4 py-2.5 text-left text-sm transition-colors",
-                tab === t ? "bg-violet/15 text-cloud" : "text-muted hover:bg-white/5 hover:text-cloud",
+                tab === t ? "bg-violet/15 text-cloud" : "text-muted hover:bg-black/[0.04] hover:text-cloud",
               )}
             >
               {t}
@@ -280,7 +280,7 @@ function EmptyPanel({
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">{body}</p>
       <Link
         href={cta.href}
-        className="mt-7 inline-block rounded-full bg-gradient-to-r from-violet to-cyan px-6 py-3 text-sm font-semibold text-ink"
+        className="mt-7 inline-block rounded-full bg-violet text-white px-6 py-3 text-sm font-semibold"
       >
         {cta.label}
       </Link>

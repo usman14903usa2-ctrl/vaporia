@@ -1,20 +1,39 @@
 export const agency = {
   name: "VapePuffs Commerce Studio",
   short: "Commerce Studio",
-  promise: "We build eCommerce stores that outsell the template you are on now.",
+  promise: "We design and build eCommerce stores.",
   intro:
-    "We run our own store — the one you were just browsing. Every pattern we sell you has been tested against our own P&L first, which is a slightly unusual position for an agency to be in and the reason our advice tends to be shorter than most.",
+    "We run our own store — the one you were just browsing. It is built and maintained in-house, and we offer that same capability to other brands: storefront builds, replatforming, conversion work and retention programmes.",
   email: "vapesquadebay@gmail.com",
   phone: "07448 433049",
-  calendly: "https://cal.example/vapepuffs-studio",
   addressLine: "Subunit 5, 10-16 Harris St, Manchester M8 8EG",
 };
 
-export const agencyStats = [
-  { value: "£94m", label: "Client GMV processed in 2025" },
-  { value: "38%", label: "Median lift in conversion rate at 6 months" },
-  { value: "11 wks", label: "Average time from kickoff to launch" },
-  { value: "62", label: "Storefronts shipped since 2019" },
+export const howWeWork = [
+  {
+    title: "You own everything",
+    body: "Your repository, under your organisation, from the first commit. No proprietary framework, no licence, nothing that stops you taking the work in-house or elsewhere.",
+  },
+  {
+    title: "Fixed price, fixed scope",
+    body: "Written in enough detail to be argued about before anyone signs. Changes go through a written change order with a price on it.",
+  },
+  {
+    title: "The people you meet do the work",
+    body: "You are introduced to whoever will actually be building it. If we cannot staff your project properly we will say so and give you a date.",
+  },
+  {
+    title: "Your engineers on the pull requests",
+    body: "From the first sprint, if you have a technical team. We would rather transfer knowledge than manufacture a dependency.",
+  },
+  {
+    title: "Phases are separately terminable",
+    body: "Two weeks' notice, and you keep everything produced up to that point.",
+  },
+  {
+    title: "We report what did not work",
+    body: "Most experiments fail. Readouts include the ones that lost, with the numbers attached, because that is what makes them useful.",
+  },
 ];
 
 export type Service = {
@@ -52,7 +71,7 @@ export const services: Service[] = [
     title: "Replatform & Migration",
     tagline: "Move platforms without losing a decade of SEO.",
     description:
-      "The technical half of a migration is the easy half. The hard half is moving 4,000 URLs, a review corpus, a loyalty ledger and eleven years of accumulated Google trust without a traffic cliff. We have done this fourteen times and we have never taken a client backwards on organic revenue.",
+      "The technical half of a migration is the easy half. The hard half is moving thousands of URLs, a review corpus and years of accumulated search equity without a traffic cliff. That is the part we plan around first.",
     deliverables: [
       "Full URL inventory and redirect map, tested before cutover",
       "Catalogue, customer and order history migration with reconciliation",
@@ -69,7 +88,7 @@ export const services: Service[] = [
     title: "Conversion Optimisation",
     tagline: "A testing programme with statistics you can defend.",
     description:
-      "Most CRO engagements are a list of best practices applied without measurement. Ours is a running experiment programme: a prioritised hypothesis backlog, properly powered tests, and a quarterly readout that includes the tests that lost. We will tell you when an idea did not work, which is most of them.",
+      "Most CRO engagements are a list of best practices applied without measurement. Ours is a running experiment programme: a prioritised hypothesis backlog, properly powered tests, and a quarterly readout that includes the tests that lost. We will tell you when an idea did not work.",
     deliverables: [
       "Analytics audit and event model rebuild",
       "Qualitative research: session review, on-site polling, five user sessions per month",
@@ -103,7 +122,7 @@ export const services: Service[] = [
     title: "Headless Architecture",
     tagline: "For catalogues, markets and rules that outgrew the platform.",
     description:
-      "When you are running six locales, three price books and a B2B portal off the same catalogue, a monolith starts costing more than it saves. We design and build composable architectures — and, just as often, we talk clients out of needing one, because the honest answer is that most stores under £5m should stay where they are.",
+      "When you are running six locales, three price books and a B2B portal off the same catalogue, a monolith starts costing more than it saves. We design and build composable architectures — and, just as often, we talk clients out of needing one, because plenty of stores are better off where they are.",
     deliverables: [
       "Architecture review and a written build-versus-buy recommendation",
       "Service and data model design",
@@ -136,313 +155,12 @@ export const services: Service[] = [
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
 
-export type CaseStudy = {
-  slug: string;
-  client: string;
-  sector: string;
-  headline: string;
-  summary: string;
-  year: string;
-  hue: number;
-  services: string[];
-  challenge: string;
-  approach: string[];
-  results: { value: string; label: string }[];
-  quote: { text: string; author: string; role: string; initials: string };
-};
-
-export const caseStudies: CaseStudy[] = [
-  {
-    slug: "northbank-coffee",
-    client: "Northbank Coffee",
-    sector: "Speciality coffee subscription",
-    headline: "A subscription rebuild that lifted 12-month retention by 41%",
-    summary:
-      "Northbank had 14,000 subscribers and a churn problem nobody could see because their reporting averaged across cohorts. We rebuilt the subscription mechanics and the reporting underneath them.",
-    year: "2025",
-    hue: 28,
-    services: ["Storefront Build", "Retention & Lifecycle"],
-    challenge:
-      "Subscribers were churning hardest in months two and three, but blended reporting hid it behind steady new-customer growth. The subscription flow also forced a fixed fortnightly cadence on a product whose consumption rate varied enormously between customers.",
-    approach: [
-      "Rebuilt cohort reporting from the order table up, exposing the month-two cliff for the first time",
-      "Replaced fixed cadence with a customer-set schedule plus a one-tap 'skip this one' in every dispatch email",
-      "Introduced a taste-profile onboarding that routes new subscribers to a roast they are likely to keep",
-      "Rebuilt the storefront on Next.js, cutting LCP from 4.1s to 1.6s on mobile",
-    ],
-    results: [
-      { value: "+41%", label: "12-month retention" },
-      { value: "−58%", label: "Month-two churn" },
-      { value: "1.6s", label: "Mobile LCP, from 4.1s" },
-      { value: "+27%", label: "Revenue per subscriber" },
-    ],
-    quote: {
-      text: "They spent the first three weeks telling us our reporting was wrong rather than selling us a redesign. That was uncomfortable and completely correct.",
-      author: "Sarah Whitlock",
-      role: "Founder, Northbank Coffee",
-      initials: "SW",
-    },
-  },
-  {
-    slug: "atlas-outdoor",
-    client: "Atlas Outdoor",
-    sector: "Technical outdoor equipment",
-    headline: "Replatformed 9,400 SKUs with zero organic traffic loss",
-    summary:
-      "A fourteen-year-old Magento 1 store carrying serious domain authority. The brief was to modernise without touching the thing that made them money.",
-    year: "2024",
-    hue: 152,
-    services: ["Replatform & Migration", "Headless Architecture"],
-    challenge:
-      "Atlas ranked in the top three for a large set of high-intent terms and had been quoted a six-month traffic recovery by two other agencies as an acceptable cost of migration. They did not accept it, and neither did we.",
-    approach: [
-      "Built a URL inventory of 41,000 live paths and mapped every one before a line of storefront code was written",
-      "Ran a shadow crawl of the new site against the old for six weeks pre-launch, diffing metadata and structured data page by page",
-      "Migrated 62,000 product reviews with their original timestamps and structured data intact",
-      "Cut over region by region across three weekends with a tested rollback at each stage",
-    ],
-    results: [
-      { value: "0%", label: "Organic traffic lost" },
-      { value: "+19%", label: "Organic revenue at 6 months" },
-      { value: "41,000", label: "URLs mapped and redirected" },
-      { value: "3", label: "Weekend cutovers, no rollback used" },
-    ],
-    quote: {
-      text: "Two agencies told us a traffic dip was unavoidable. VapePuffs told us it was avoidable and then avoided it. We watched the dashboards all weekend for nothing.",
-      author: "Tom Beresford",
-      role: "eCommerce Director, Atlas Outdoor",
-      initials: "TB",
-    },
-  },
-  {
-    slug: "maison-lune",
-    client: "Maison Lune",
-    sector: "Fragrance & beauty",
-    headline: "A brand and storefront rebuild that doubled AOV",
-    summary:
-      "Maison Lune sold beautiful products through an interface that undersold them. We rebuilt the identity and the store together rather than in sequence.",
-    year: "2025",
-    hue: 320,
-    services: ["Brand & Design Systems", "Storefront Build"],
-    challenge:
-      "The brand read as premium in print and as a generic template online. Discovery was a flat grid of 140 fragrances with no way to navigate by anything a customer actually thinks in — occasion, intensity, note family.",
-    approach: [
-      "Rebuilt the identity with the component library, so brand decisions were tested inside real product layouts from week two",
-      "Designed a scent-finder that navigates by note family and intensity, now used by 34% of sessions",
-      "Introduced sampling bundles as a first-purchase path, converting browsers who would not commit to a £120 bottle",
-      "Rebuilt PDPs around notes, longevity and provenance rather than a specification table",
-    ],
-    results: [
-      { value: "×2.1", label: "Average order value" },
-      { value: "34%", label: "Of sessions use the scent finder" },
-      { value: "+63%", label: "First-time conversion rate" },
-      { value: "£4.10", label: "Blended CAC, from £11.80" },
-    ],
-    quote: {
-      text: "The scent finder is now the most valuable page on our site and it was not in the brief. They found it in research and argued for it.",
-      author: "Camille Roux",
-      role: "Managing Director, Maison Lune",
-      initials: "CR",
-    },
-  },
-  {
-    slug: "grid-supply",
-    client: "Grid Supply Co.",
-    sector: "B2B industrial fasteners",
-    headline: "A B2B portal that took 71% of orders off the phone",
-    summary:
-      "Eleven thousand trade accounts, contract pricing per customer, and an order process that ran through three people and a fax machine.",
-    year: "2024",
-    hue: 210,
-    services: ["Headless Architecture", "Storefront Build"],
-    challenge:
-      "Every trade customer had negotiated pricing held in an ERP that predated the web. Any self-serve portal had to reflect that pricing exactly, in real time, or the sales team would never trust it enough to point customers at it.",
-    approach: [
-      "Built a BFF layer that resolves contract pricing per account at request time with a 40ms budget",
-      "Reproduced the ERP's quantity-break logic in a test suite of 2,400 cases before building any interface",
-      "Designed a reorder flow around the customer's own part numbers rather than Grid's SKUs",
-      "Rolled out to 200 accounts as a pilot before opening it to the full base",
-    ],
-    results: [
-      { value: "71%", label: "Of orders now self-serve" },
-      { value: "−4.5 FTE", label: "Redeployed from order entry" },
-      { value: "40ms", label: "Contract price resolution, p95" },
-      { value: "2,400", label: "Pricing test cases passing" },
-    ],
-    quote: {
-      text: "Our sales team spent twenty years believing the portal would get pricing wrong. Six months in, they are the ones telling customers to use it.",
-      author: "Alan Deakin",
-      role: "Operations Director, Grid Supply Co.",
-      initials: "AD",
-    },
-  },
-  {
-    slug: "verdant-home",
-    client: "Verdant Home",
-    sector: "Houseplants & garden",
-    headline: "Cut returns by a third with better product content",
-    summary:
-      "Live plants are the hardest thing in ecommerce to photograph honestly. Verdant's return rate was eating their margin.",
-    year: "2026",
-    hue: 130,
-    services: ["Conversion Optimisation", "Brand & Design Systems"],
-    challenge:
-      "Returns were running at 18%, and analysis of the reasons showed the overwhelming majority were 'smaller than expected' or 'looks different to the photo' — a content problem being treated as a logistics problem.",
-    approach: [
-      "Reshot the top 200 SKUs with a consistent scale reference in every image",
-      "Added a size comparator showing each plant against a standard mug, a door and a person",
-      "Rewrote descriptions to state expected variation explicitly, including the unflattering parts",
-      "Tested a pre-purchase care-difficulty filter which reduced returns on hard-to-keep species",
-    ],
-    results: [
-      { value: "−34%", label: "Return rate" },
-      { value: "+8.2pt", label: "Contribution margin" },
-      { value: "+22%", label: "Conversion on reshot SKUs" },
-      { value: "4.7★", label: "Review average, from 4.1★" },
-    ],
-    quote: {
-      text: "They fixed a logistics number with photography and copy. Our warehouse team still finds that funny.",
-      author: "Priti Shah",
-      role: "Founder, Verdant Home",
-      initials: "PS",
-    },
-  },
-  {
-    slug: "kilnwork-ceramics",
-    client: "Kilnwork Ceramics",
-    sector: "Handmade homeware",
-    headline: "From Instagram DMs to £2.1m in eighteen months",
-    summary:
-      "A studio taking orders through direct messages, at the point where that had become the constraint on the business.",
-    year: "2025",
-    hue: 42,
-    services: ["Storefront Build", "Retention & Lifecycle"],
-    challenge:
-      "Kilnwork made everything to order in batches, with lead times that varied from two to nine weeks by item. No off-the-shelf platform could communicate that honestly, and the founder was spending fifteen hours a week answering 'when will it ship'.",
-    approach: [
-      "Built a made-to-order model with per-item lead times surfaced on the PDP, the cart and the confirmation",
-      "Added a kiln-schedule page showing which batches are firing and when — now their most-visited page after the homepage",
-      "Automated production-stage notifications, cutting 'where is my order' contacts by 84%",
-      "Introduced a waitlist mechanic for sold-out batches that now pre-sells 60% of each run",
-    ],
-    results: [
-      { value: "£2.1m", label: "Revenue in 18 months" },
-      { value: "−84%", label: "'Where is my order' contacts" },
-      { value: "60%", label: "Of each batch pre-sold via waitlist" },
-      { value: "15 hrs", label: "Founder time returned per week" },
-    ],
-    quote: {
-      text: "The kiln schedule page was their idea and I thought it was mad. It turns out customers would rather wait nine weeks if you tell them why.",
-      author: "Nell Armitage",
-      role: "Founder, Kilnwork Ceramics",
-      initials: "NA",
-    },
-  },
-];
-
-export const getCaseStudy = (slug: string) => caseStudies.find((c) => c.slug === slug);
-
-export const clientLogos = [
-  "Northbank Coffee",
-  "Atlas Outdoor",
-  "Maison Lune",
-  "Grid Supply Co.",
-  "Verdant Home",
-  "Kilnwork Ceramics",
-  "Halcyon Audio",
-  "Fenwick & Bell",
-  "Rye Provisions",
-  "Studio Mora",
-  "Bright Harbour",
-  "Trellis Botanics",
-];
-
-export type AgencyReview = {
-  quote: string;
-  author: string;
-  role: string;
-  company: string;
-  initials: string;
-  rating: number;
-  project: string;
-  hue: number;
-};
-
-export const agencyReviews: AgencyReview[] = [
-  {
-    quote:
-      "We have worked with four agencies in eight years. VapePuffs is the only one that pushed back on our brief before signing the contract, and the only one whose estimate matched the invoice at the end.",
-    author: "Sarah Whitlock",
-    role: "Founder",
-    company: "Northbank Coffee",
-    initials: "SW",
-    rating: 5,
-    project: "Storefront build + retention",
-    hue: 28,
-  },
-  {
-    quote:
-      "The migration was the least dramatic weekend of my professional life, which after fourteen years of Magento is the highest praise I can offer anybody.",
-    author: "Tom Beresford",
-    role: "eCommerce Director",
-    company: "Atlas Outdoor",
-    initials: "TB",
-    rating: 5,
-    project: "Replatform, 9,400 SKUs",
-    hue: 152,
-  },
-  {
-    quote:
-      "They run their own store, so when they said a pattern would not work they could show us the test where it had not worked for them. That changed the conversation entirely.",
-    author: "Camille Roux",
-    role: "Managing Director",
-    company: "Maison Lune",
-    initials: "CR",
-    rating: 5,
-    project: "Brand + storefront rebuild",
-    hue: 320,
-  },
-  {
-    quote:
-      "Not everything landed. Two of the first four experiments lost, and they said so in the readout with the numbers attached rather than quietly moving on. That is why we renewed.",
-    author: "Priti Shah",
-    role: "Founder",
-    company: "Verdant Home",
-    initials: "PS",
-    rating: 4,
-    project: "Conversion programme",
-    hue: 130,
-  },
-  {
-    quote:
-      "Our internal engineers were sceptical about an agency touching the pricing layer. They were on the pull requests within a fortnight and are still maintaining it two years later without us.",
-    author: "Alan Deakin",
-    role: "Operations Director",
-    company: "Grid Supply Co.",
-    initials: "AD",
-    rating: 5,
-    project: "B2B headless portal",
-    hue: 210,
-  },
-  {
-    quote:
-      "I am a ceramicist. They explained a lead-time architecture to me in language I understood and never once made me feel stupid for asking.",
-    author: "Nell Armitage",
-    role: "Founder",
-    company: "Kilnwork Ceramics",
-    initials: "NA",
-    rating: 5,
-    project: "Made-to-order storefront",
-    hue: 42,
-  },
-];
-
 export const agencyProcess = [
   {
     phase: "01",
     title: "Diagnose",
     duration: "2 weeks",
-    body: "Analytics audit, session review, customer interviews and a merchandising teardown. We finish with a written diagnosis of what is costing you money, and it is yours whether or not you hire us for the rest.",
+    body: "Analytics audit, session review, customer interviews and a merchandising teardown. We finish with a written diagnosis of what we think is costing you money, and it is yours whether or not you hire us for the rest.",
     outputs: ["Written diagnosis", "Prioritised opportunity list", "Sized commercial case"],
   },
   {
@@ -463,7 +181,7 @@ export const agencyProcess = [
     phase: "04",
     title: "Launch",
     duration: "1 – 3 weeks",
-    body: "Staged cutover with a tested rollback at every stage, a monitored launch window and a war-room channel that stays open for a fortnight. We have never used a rollback and we test one every time anyway.",
+    body: "Staged cutover with a tested rollback at every stage, a monitored launch window and a war-room channel that stays open for a fortnight. We test a rollback every time regardless of how confident we are.",
     outputs: ["Cutover runbook", "Rollback plan", "30 days of monitoring"],
   },
   {
@@ -480,7 +198,7 @@ export const agencyPackages = [
     name: "Diagnostic",
     price: "£6,500",
     cadence: "one-off, two weeks",
-    summary: "A written, evidenced diagnosis of what is costing you conversion — with no obligation to buy anything else.",
+    summary: "A written, evidenced view of what is costing you conversion — with no obligation to buy anything else.",
     features: [
       "Analytics and event model audit",
       "20 recorded session reviews",
@@ -513,7 +231,7 @@ export const agencyPackages = [
     name: "Retained Growth",
     price: "From £7,500",
     cadence: "per month, 6-month minimum",
-    summary: "An ongoing experiment and lifecycle programme, with a quarterly readout that includes the losses.",
+    summary: "An ongoing experiment and lifecycle programme, with a quarterly readout that includes what did not work.",
     features: [
       "2 – 4 shipped experiments a month",
       "Lifecycle and retention programme",
@@ -529,8 +247,8 @@ export const agencyPackages = [
 
 export const agencyFaqs = [
   {
-    q: "Who actually does the work?",
-    a: "The people you meet in the pitch. We are eleven, we run one to two projects at a time, and we do not have a delivery team you have not been introduced to. If we are too busy to staff you properly we will say so and give you a date.",
+    q: "Who does the work?",
+    a: "The people you meet in the pitch. We run a small number of projects at a time and there is no delivery team you have not been introduced to. If we are too busy to staff you properly we will say so and give you a date.",
   },
   {
     q: "Do we own the code?",
@@ -550,46 +268,15 @@ export const agencyFaqs = [
   },
   {
     q: "What if the project goes wrong?",
-    a: "Phases are separately terminable with two weeks' notice, and you keep everything produced to that point. We have had two projects end early in six years — in both cases the client kept the work and we parted on good terms.",
+    a: "Phases are separately terminable with two weeks’ notice, and you keep everything produced up to that point. Nothing is locked to us.",
   },
   {
     q: "Do you take equity or revenue share?",
-    a: "Occasionally, for early-stage brands where it makes more sense than a cash fee, and only where we would have taken the project at full rate anyway. Ask us.",
+    a: "Occasionally, for early-stage brands where it makes more sense than a cash fee. Ask us.",
   },
   {
     q: "How quickly can you start?",
-    a: "Diagnostics usually within two to three weeks. Build engagements typically start six to ten weeks out. If you need something faster, say so — we occasionally have a gap.",
-  },
-];
-
-export const agencyTeam = [
-  {
-    name: "Ines Karlsen",
-    role: "Partner, Strategy",
-    initials: "IK",
-    bio: "Fifteen years in commerce operations, most recently running a £40m multi-market business. Leads diagnostics and does most of the arguing.",
-    hue: 268,
-  },
-  {
-    name: "Priya Raghavan",
-    role: "Partner, Engineering",
-    initials: "PR",
-    bio: "Built and still owns the VapePuffs storefront. Specialises in migrations that do not lose traffic and checkouts that do not lose orders.",
-    hue: 200,
-  },
-  {
-    name: "Marcus Oyelaran",
-    role: "Design Lead",
-    initials: "MO",
-    bio: "Design systems and product discovery. Has an unreasonable opinion about product grids and is usually right about it.",
-    hue: 320,
-  },
-  {
-    name: "Owen Bennett",
-    role: "Growth Lead",
-    initials: "OB",
-    bio: "Lifecycle, retention and experimentation. Runs our testing programme and insists on reporting the losses.",
-    hue: 152,
+    a: "Ask us — availability changes. If you need something faster than we can commit to, we will tell you rather than string it out.",
   },
 ];
 

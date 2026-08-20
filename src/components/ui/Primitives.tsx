@@ -81,10 +81,10 @@ const buttonBase =
 
 const variants = {
   primary:
-    "bg-gradient-to-r from-violet to-cyan text-ink shadow-[0_10px_30px_-10px_rgba(139,92,246,0.8)] hover:shadow-[0_14px_38px_-10px_rgba(34,211,238,0.7)] hover:-translate-y-0.5",
-  ghost: "text-cloud hover:bg-white/8",
-  outline: "border border-line text-cloud hover:border-violet/60 hover:bg-white/5",
-  light: "bg-cloud text-ink hover:bg-white",
+    "bg-violet text-white shadow-[0_10px_26px_-12px_rgba(124,58,237,0.55)] hover:shadow-[0_14px_32px_-12px_rgba(14,116,144,0.5)] hover:-translate-y-0.5",
+  ghost: "text-cloud hover:bg-black/[0.05]",
+  outline: "border border-line text-cloud hover:border-violet/60 hover:bg-black/[0.04]",
+  light: "bg-cloud text-ink hover:bg-cloud/85",
 };
 
 const sizes = {
@@ -121,17 +121,8 @@ export function Button({
 /* ----------------------------------------------------------------- badges */
 
 const badgeTones: Record<string, string> = {
-  Bestseller: "bg-violet/15 text-violet-soft border-violet/30",
   New: "bg-cyan/15 text-cyan border-cyan/30",
-  "Staff pick": "bg-mint/15 text-mint border-mint/30",
-  "Award winner": "bg-amber/15 text-amber border-amber/30",
-  "Editor's choice": "bg-amber/15 text-amber border-amber/30",
   "Final sale": "bg-rose/15 text-rose border-rose/30",
-  "Best for beginners": "bg-mint/15 text-mint border-mint/30",
-  "Budget pick": "bg-cyan/15 text-cyan border-cyan/30",
-  "Value pick": "bg-cyan/15 text-cyan border-cyan/30",
-  "Best value": "bg-cyan/15 text-cyan border-cyan/30",
-  Essential: "bg-white/10 text-cloud border-white/20",
 };
 
 export function Badge({ children, className }: { children: string; className?: string }) {
@@ -139,7 +130,7 @@ export function Badge({ children, className }: { children: string; className?: s
     badgeTones[children] ??
     (children.toLowerCase().includes("off") || children.includes("Save")
       ? "bg-rose/15 text-rose border-rose/30"
-      : "bg-white/10 text-cloud border-white/15");
+      : "bg-black/[0.08] text-cloud border-black/10");
   return (
     <span
       className={cx(
@@ -188,8 +179,8 @@ export function Stars({ rating, size = 14 }: { rating: number; size?: number }) 
           <svg key={i} width={size} height={size} viewBox="0 0 20 20" aria-hidden="true">
             <defs>
               <linearGradient id={`st-${i}-${Math.round(rating * 10)}`}>
-                <stop offset={`${fill * 100}%`} stopColor="var(--color-amber)" />
-                <stop offset={`${fill * 100}%`} stopColor="rgba(255,255,255,0.16)" />
+                <stop offset={`${fill * 100}%`} stopColor="var(--color-star)" />
+                <stop offset={`${fill * 100}%`} stopColor="rgba(15,19,32,0.16)" />
               </linearGradient>
             </defs>
             <path
@@ -230,7 +221,7 @@ export function Card({
 export function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="rounded-2xl border border-line bg-surface p-6">
-      <div className="font-display text-3xl font-semibold text-gradient sm:text-4xl">{value}</div>
+      <div className="font-display text-3xl font-semibold text-violet-soft sm:text-4xl">{value}</div>
       <div className="mt-2 text-sm text-muted">{label}</div>
     </div>
   );
@@ -264,7 +255,7 @@ export function Avatar({ initials, hue = 268, size = 44 }: { initials: string; h
       style={{
         width: size,
         height: size,
-        background: `linear-gradient(140deg, hsl(${hue} 70% 45%), hsl(${(hue + 50) % 360} 70% 32%))`,
+        background: `hsl(${hue} 52% 42%)`,
       }}
       aria-hidden="true"
     >

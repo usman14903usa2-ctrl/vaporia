@@ -51,7 +51,7 @@ export default function WholesalePage() {
       <PageHeader
         eyebrow="Trade"
         title="Wholesale supply for independent retailers"
-        lead="We supply just under two hundred independent shops across the North West. Same stock we sell online, same batch codes, same paperwork — at trade pricing from twelve units."
+        lead="Trade supply for independent retailers. The same stock we sell online, with the same paperwork, at trade pricing from twelve units."
         trail={[{ label: "Home", href: "/" }, { label: "Wholesale" }]}
         hue={32}
       >
@@ -65,10 +65,9 @@ export default function WholesalePage() {
 
       <Section className="border-b border-line bg-surface/30">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <Stat value="196" label="Independent retailers supplied" />
           <Stat value="12" label="Minimum units per order" />
           <Stat value="Next day" label="Before 14:00, mainland UK" />
-          <Stat value="0" label="Minimum ongoing commitment" />
+          <Stat value="None" label="Ongoing commitment" />
         </div>
       </Section>
 
@@ -115,16 +114,16 @@ export default function WholesalePage() {
               The boring parts, done properly.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted">
-              Trading Standards will ask you for paperwork at some point. Every line we supply comes
-              with its TRPR notification reference and a batch-coded lab report, and we keep a copy on
+Trading Standards will ask you for paperwork at some point. We supply the TRPR
+              notification reference and lab report for every line we sell you, and keep a copy on
               your account so you are not the one hunting for it two years later.
             </p>
           </div>
           <ul className="grid gap-3">
             {[
               "TRPR notification references supplied for every SKU",
-              "Batch-coded lab reports, retained on your account",
-              "Authenticity documentation for coils and cells",
+              "Lab reports retained on your account",
+              "Distributor documentation for coils and cells",
               "Point-of-sale material and shelf strips at no charge",
               "Staff product training, in person or over a call",
               "Faulty stock credited on a photograph, not a return",

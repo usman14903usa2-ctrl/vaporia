@@ -78,15 +78,12 @@ function recommend(a: Answers) {
     if (a.draw === "dtl") score += p.subcategory === "box-mods" || p.subcategory === "tanks" ? 3 : 0;
 
     if (a.usage === "heavy") score += /20mg|salt|pod/i.test(`${p.name} ${p.short}`) ? 2 : 0;
-    if (a.usage === "switching") score += p.badges.includes("Staff pick") ? 2 : 0;
 
     const caps: Record<string, number> = { low: 15, mid: 45, high: 90, top: 1000 };
     const floors: Record<string, number> = { low: 0, mid: 12, high: 40, top: 70 };
     if (p.price <= caps[a.budget] && p.price >= floors[a.budget]) score += 4;
     else score -= 3;
 
-    score += p.rating - 4;
-    if (p.badges.includes("Best for beginners") && a.effort !== "lots") score += 2;
 
     return { p, score };
   });
@@ -142,13 +139,13 @@ export function ProductFinder() {
                 setAnswers({});
                 setStep(0);
               }}
-              className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-cloud transition-colors hover:bg-white/5"
+              className="rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-cloud transition-colors hover:bg-black/[0.04]"
             >
               Start again
             </button>
             <Link
               href="/contact"
-              className="rounded-full bg-cloud px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white"
+              className="rounded-full bg-cloud px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-cloud/85"
             >
               Ask an advisor instead
             </Link>
@@ -172,7 +169,7 @@ export function ProductFinder() {
             key={item.key}
             className={cx(
               "h-1 flex-1 rounded-full transition-colors",
-              i < step ? "bg-violet" : i === step ? "bg-violet/50" : "bg-white/8",
+              i < step ? "bg-violet" : i === step ? "bg-violet/50" : "bg-black/[0.06]",
             )}
           />
         ))}

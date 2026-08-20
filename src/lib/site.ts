@@ -3,7 +3,7 @@ export const site = {
   legalName: "VapePuffs Retail Ltd.",
   tagline: "Vape gear, chosen properly.",
   description:
-    "Devices, disposables, e-liquids and coils — bench-tested, batch-coded and shipped the same day. VapePuffs is an independent vape retailer for people who care what they are inhaling.",
+    "Devices, disposables, e-liquids, coils and accessories from an independent vape retailer in Manchester, shipped from our own unit.",
   email: "vapesquadebay@gmail.com",
   supportEmail: "vapesquadebay@gmail.com",
   phone: "07448 433049",
@@ -38,18 +38,18 @@ export const trustPoints = [
     icon: "truck",
   },
   {
-    title: "Batch-coded liquids",
-    body: "Every bottle carries a code that resolves to its own lab report. No exceptions.",
+    title: "Advice before you buy",
+    body: "Tell us what you smoke and how you want it to feel, and we will point you at the right strength and device.",
     icon: "flask",
   },
   {
-    title: "Authenticity checked",
-    body: "Coils and cells are bought direct or through authorised distribution, and we publish the paperwork.",
+    title: "Authorised distribution",
+    body: "Coils, pods and cells are bought direct or through authorised distributors.",
     icon: "shield",
   },
   {
     title: "Humans on support",
-    body: "Live chat and phone answered by people who vape, from 09:00 to 18:00 on weekdays.",
+    body: "Phone and email answered by our own team, 09:00 to 18:00 on weekdays.",
     icon: "chat",
   },
 ];

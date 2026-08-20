@@ -136,7 +136,7 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="mt-7 w-full rounded-full bg-gradient-to-r from-violet to-cyan px-6 py-3.5 text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5 sm:w-auto sm:px-10"
+        className="mt-7 w-full rounded-full bg-violet text-white px-6 py-3.5 text-sm font-semibold transition-transform hover:-translate-y-0.5 sm:w-auto sm:px-10"
       >
         Send message
       </button>

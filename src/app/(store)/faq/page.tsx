@@ -72,7 +72,7 @@ export default function FaqPage() {
       ))}
 
       <Section className="border-t border-line">
-        <div className="grid gap-6 rounded-4xl border border-line bg-[linear-gradient(140deg,rgba(139,92,246,0.14),transparent_60%)] p-8 sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+        <div className="grid gap-6 rounded-4xl border border-line bg-violet/[0.06] p-8 sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <div>
             <h2 className="font-display text-2xl font-semibold tracking-tight text-cloud sm:text-3xl">
               Still stuck?
